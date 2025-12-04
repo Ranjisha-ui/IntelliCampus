@@ -266,7 +266,7 @@ def chatbot():
 # Route for Programs page
 @app.route('/programs')
 def programs():
-    return render_template('Programs.html')
+    return render_template('programs.html')
 
 # Route for Campus Map page
 @app.route('/campusmap')
@@ -276,7 +276,7 @@ def campusmap():
 # Route for Classrooms page
 @app.route('/classrooms')
 def classrooms():
-    return render_template('Classrooms.html')
+    return render_template('classrooms.html')
 
 @app.route('/library')
 def library():
@@ -285,12 +285,12 @@ def library():
 # Route for boys Hostel page
 @app.route('/boys_hostel')
 def boys_hostel():
-    return render_template('Boys_hostel.html')
+    return render_template('boys_hostel.html')
 
 # Route for Admission page
 @app.route('/admission')
 def admission():
-    return render_template('Admission.html')
+    return render_template('admission.html')
 
 # Route for Stationary page
 @app.route('/stationary')
@@ -304,32 +304,32 @@ def bank():
 # Route for Parking page
 @app.route('/parking')
 def parking():
-    return render_template('Parking.html')
+    return render_template('parking.html')
 
 # Route for Playground page
 @app.route('/playground')
 def playground():
-    return render_template('Playground.html')
+    return render_template('playground.html')
 
 # Route for GYM page
 @app.route('/gym')
 def gym():
-    return render_template('GYM.html')
+    return render_template('gym.html')
 
 # Route for Clubs page
 @app.route('/clubs')
 def clubs():
-    return render_template('Clubs.html')
+    return render_template('clubs.html')
 
 # Route for Auditorium page
 @app.route('/auditorium')
 def auditorium():
-    return render_template('Auditorium.html')
+    return render_template('auditorium.html')
 
 # Route for Canteen page
 @app.route('/canteen')
 def canteen():
-    return render_template('Canteen.html')
+    return render_template('canteen.html')
 
 # -------------------------
 # Places API
