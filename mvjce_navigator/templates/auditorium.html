@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVJCE Auditorium</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f7f9fc;
+            color: #222;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(to right, #003e92, #005ad5);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.13);
+            position: sticky;
+            top: 0;
+            padding: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 22px 24px 22px 24px;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            height: 48px;
+            width: auto;
+            margin-right: 16px;
+        }
+        .header-title {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 0.6px;
+        }
+        .header-sub {
+            font-size: 1.15rem;
+            margin-top: 4px;
+            letter-spacing: 0.2px;
+            opacity: 0.93;
+            font-weight: 500;
+        }
+        @media (max-width:700px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 4px;
+                padding: 14px 10px;
+                align-items: flex-start;
+            }
+            .logo {
+                height: 38px;
+                margin-bottom: 3px;
+            }
+            .header-title { font-size: 1.1rem; }
+            .header-sub { font-size: 0.96rem; }
+        }
+
+        /* ZIG-ZAG SECTION */
+        .section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 5%;
+            gap: 45px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section:nth-child(even) {
+            flex-direction: row-reverse;
+            background: #ffffff;
+        }
+        .section:nth-child(odd) {
+            background: #eef3fb;
+        }
+        .section-img {
+            width: 44%;
+            min-width: 240px;
+            max-width: 400px;
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+            margin: 0;
+        }
+        .section .info {
+            flex: 1;
+            min-width: 245px;
+        }
+        .section .info h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #003e92;
+            font-weight: 700;
+        }
+        .section .info p {
+            font-size: 17px;
+            line-height: 1.75;
+            margin-bottom: 9px;
+        }
+        .section .info .details {
+            font-size: 15px;
+            opacity: 0.88;
+            margin-bottom: 7px;
+            color: #2269bb;
+        }
+
+        @media (max-width:950px) {
+            .section{ flex-direction: column !important; padding:44px 4%; gap:20px;}
+            .section-img { width:100%; max-width:100%; }
+            .section .info{ min-width:0; }
+        }
+
+        /* ACTIVITIES BOX */
+        .activities {
+            padding: 50px 10%;
+            background: #ffffff;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .activities h2 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #003e92;
+            font-weight: 700;
+        }
+        .activities ul {
+            font-size: 18px;
+            line-height: 1.9;
+            max-width: 850px;
+            margin: 0 auto;
+            color: #204c7b;
+        }
+        ul li {
+            margin-bottom: 10px;
+            background: #eef6fb;
+            padding: 12px 18px;
+            border-radius: 7px;
+        }
+        ul li strong {
+            color: #005ad5;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #003e92;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <img class="logo" src="/static/images/mvj.webp" alt="MVJ Logo" />
+            <div>
+                <div class="header-title">MVJ College of Engineering</div>
+                <div class="header-sub">Dr. M. V. Jayaraman Auditorium</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1 -->
+    <div class="section">
+        <img src="/static/images/audi1.jpg" class="section-img" alt="Auditorium Outside View 1">
+        <div class="info">
+            <h2>Beautiful & Iconic Entrance</h2>
+            <p>
+                The auditorium welcomes everyone with a vibrant mural that celebrates engineering, innovation, culture, and active student life. This unique entrance makes the auditorium one of the most instantly recognizable structures on campus.
+            </p>
+            <div class="details">
+                <span>Landmark: Main Block | Accessible during all campus events</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section">
+        <img src="/static/images/audi2.jpg" class="section-img" alt="Auditorium Outside View 2">
+        <div class="info">
+            <h2>Green & Peaceful Surroundings</h2>
+            <p>
+                Situated amidst beautiful gardens and tall trees, the auditorium offers a calm backdrop for every gathering. Students and guests enjoy its serene atmosphere, which enhances every public, academic, and cultural event.
+            </p>
+            <div class="details">
+                <span>Campus greens reduce noise, create a sense of peace, and support environmentally friendly practices.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3 -->
+    <div class="section">
+        <img src="/static/images/audi3.jpg" class="section-img" alt="Inside Auditorium">
+        <div class="info">
+            <h2>Spacious & Well-Equipped Hall</h2>
+            <p>
+                Inside, the air-conditioned auditorium features an expansive stage, professional acoustics, dynamic lighting, and comfortable tiered seating. It accommodates major cultural programs, technical events, guest lectures, and official ceremonies with ease.
+            </p>
+            <div class="details">
+                <span>Capacity: 1000+ seats | Stage equipped with AV systems, Wi-Fi, and multi-purpose lighting.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVITIES -->
+    <div class="activities">
+        <h2>Events & Activities Held Here</h2>
+        <ul>
+            <li><strong>Cultural Events:</strong> Dance performances, drama competitions, music festivals, and annual celebrations attract enthusiastic participation from all departments.</li>
+            <li><strong>Guest Lectures:</strong> Renowned experts and motivational speakers offer insights on future technologies, career development, and personal growth.</li>
+            <li><strong>Workshops:</strong> Hands-on technical sessions, skill-building workshops, and interactive seminars for students and faculty.</li>
+            <li><strong>Official Ceremonies:</strong> College award presentations, Memorandum of Understanding signings, and inauguration events are hosted in grandeur.</li>
+            <li><strong>Orientation:</strong> Welcome events for new batches, alumni reunions, and inter-department gatherings strengthen college community ties.</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 MVJ College of Engineering | Auditorium Overview
+    </footer>
+</body>
+</html>

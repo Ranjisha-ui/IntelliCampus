@@ -1,0 +1,547 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 style="color: #0033a0; font-weight: 500; margin-bottom: 15px; font-family: 'Roboto', sans-serif;">Campus Navigator Chatbot</h2>
+
+<div style="max-width: 650px; margin: auto; border: 2px solid #0033a0; border-radius: 12px; background: linear-gradient(135deg, #f7faff 0%, #e3f2fd 100%); padding: 20px; height: 720px; display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0, 51, 160, 0.1);">
+    <div id="chatWindow" style="flex-grow: 1; overflow-y: auto; background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 15px; margin-bottom: 15px; font-family: 'Roboto', sans-serif; font-size: 14px; white-space: pre-wrap; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+        <div style="color: #666; text-align: center; margin-top: 80px; font-style: italic;">
+            Welcome! Ask about classrooms (e.g., "Where is 7C?"), routes (type 'route'), or general college info like Principal’s name, HODs, teachers, labs, workshops, and more.
+        </div>
+    </div>
+    <style>
+        
+body {
+  background: url('/static/images/chatbot_img2.webp') center center no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+</style>
+
+    <!-- Department Selection Dropdown -->
+    <div style="margin-bottom: 12px; padding: 10px; background: white; border-radius: 8px; border: 1px solid #e0e0e0; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <label for="deptSelect" style="font-weight: 500; color: #0033a0; font-size: 14px; margin-right: 10px; font-family: 'Roboto', sans-serif;">Select Department:</label>
+        <select id="deptSelect" style="padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: white; min-width: 120px; font-family: 'Roboto', sans-serif;">
+            <option value="">All Departments</option>
+            <option value="CSE">CSE</option>
+            <option value="AIML">AIML</option>
+            <option value="DS">DS</option>
+            <option value="CG">CG</option>
+            <option value="ECE">ECE</option>
+            <option value="Others">Others</option>
+        </select>
+    </div>
+    
+    
+    <form id="chatForm" style="display: flex; margin-bottom: 10px;">
+        <input id="chatInput" type="text" placeholder="Type your query here (e.g., Who is the Principal?)..." autocomplete="off" style="flex-grow: 1; padding: 12px 16px; border-radius: 8px 0 0 8px; border: 1px solid #ccc; font-size: 14px; font-family: 'Roboto', sans-serif; outline: none; transition: border-color 0.3s;" />
+        <button type="submit" style="padding: 12px 20px; border: none; background: linear-gradient(135deg, #0033a0 0%, #0056b3 100%); color: white; font-weight: 500; cursor: pointer; border-radius: 0 8px 8px 0; font-family: 'Roboto', sans-serif; transition: background 0.3s;">Send</button>
+    </form>
+
+    <div id="dynamicArea" style="margin: 8px 0;"></div>
+
+    <div id="mapContainer" style="height: 280px; margin-top: 10px; border: 2px solid #0033a0; border-radius: 10px; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <div id="routeMap" style="width: 100%; height: 100%; border-radius: 8px;"></div>
+    </div>
+</div>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+let state = 'idle';
+let mode = null;
+let selectedStart = null;
+let selectedDest = null;
+let currentSection = '';
+let selectedClass = null;
+let currentDept = '';  // Track selected department
+
+let allPlaces = [];
+let allClassAllotments = [];
+
+let map = null, routeLayer = null, startMarker = null, destMarker = null, classMarker = null;
+
+const chatWindow = document.getElementById('chatWindow');
+const dynamicArea = document.getElementById('dynamicArea');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const mapContainer = document.getElementById('mapContainer');
+const deptSelect = document.getElementById('deptSelect');
+
+// Department selection handler
+deptSelect.onchange = (e) => {
+    currentDept = e.target.value;
+    if (currentDept) {
+        appendBotMessage(`Department filtered to: ${currentDept}. Queries will now focus on this department where applicable.`);
+    } else {
+        appendBotMessage('Department filter removed. Showing all departments.');
+    }
+    // Optionally, filter and show relevant classes or info
+    if (currentDept && mode === 'classroom' && state === 'classroom_await_section') {
+        // Re-prompt or filter classes if in classroom mode
+        classroomFlowHandler(currentSection);
+    }
+};
+
+// Load place and class allotment data
+Promise.all([
+    fetch('/api/places').then(r => r.json()),
+    fetch('/api/class_allotments').then(r => r.json())
+]).then(([places, classAllots]) => {
+    allPlaces = places;
+    allClassAllotments = classAllots;
+}).catch(() => appendBotMessage("Failed to load places or class allotments."));
+
+// Append message to chat window (updated for professional look)
+function appendMessage(text, sender='bot') {
+    const div = document.createElement('div');
+    div.style.margin = '10px 0';
+    div.style.padding = '12px 16px';
+    div.style.borderRadius = '20px';
+    div.style.maxWidth = '75%';
+    div.style.clear = 'both';
+    div.style.fontSize = '14px';
+    div.style.lineHeight = '1.4em';
+    div.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+    div.style.fontFamily = "'Roboto', sans-serif";
+    div.textContent = text;
+    if (sender === 'user') {
+        div.style.background = 'linear-gradient(135deg, #0033a0 0%, #0056b3 100%)';
+        div.style.color = 'white';
+        div.style.float = 'right';
+        div.style.marginLeft = '25%';
+    } else {
+        div.style.background = '#f8f9ff';
+        div.style.color = '#0033a0';
+        div.style.float = 'left';
+        div.style.marginRight = '25%';
+        div.style.borderLeft = '3px solid #0033a0';
+    }
+    chatWindow.appendChild(div);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+const appendBotMessage = t => appendMessage(t,'bot');
+const appendUserMessage = t => appendMessage(t,'user');
+
+// Handle form submit (updated input focus)
+chatForm.onsubmit = (e) => {
+    e.preventDefault();
+    const input = chatInput.value.trim();
+    if (!input) return false;
+    appendUserMessage(input);
+    chatInput.value = '';
+    processInput(input);
+    return false;
+};
+
+chatInput.addEventListener('focus', () => {
+    chatInput.style.borderColor = '#0033a0';
+});
+chatInput.addEventListener('blur', () => {
+    chatInput.style.borderColor = '#ccc';
+});
+
+// Extract class info from flexible inputs (enhanced for department)
+function extractClassInfo(input) {
+    const lower = input.toLowerCase();
+
+    // Department: cse, aiml, ise, ds, ece, cg, others
+    const deptMatch = lower.match(/\b(cse|aiml|ise|ds|ece|cg|others)\b/);
+
+    // Class number: 1,2,3...,10 etc
+    const classNumMatch = lower.match(/\b(\d{1,3})(?:st|nd|rd|th)?\b/);
+
+    // Section: "section a", "a section", "sem a", "a sem", "a sec"
+    let section = null;
+    let sectionMatch =
+        lower.match(/(?:section|sem|sec|group|batch)\s*([a-z])/)
+        || lower.match(/([a-z])\s*(?:section|sem|sec|group|batch)/)
+        || lower.match(/\b([a-z])\b\s*(?:sec|section|sem)/)
+        || lower.match(/\b([a-z])$/);
+
+    if (sectionMatch) section = sectionMatch[1].toUpperCase();
+
+    // Fallback: pattern like "7A"
+    if (!classNumMatch || !section) {
+        const quickMatch = lower.match(/\b(\d{1,3})([a-z])\b/);
+        return quickMatch
+            ? { classNum: quickMatch[1], section: quickMatch[2].toUpperCase(), department: deptMatch ? deptMatch[1].toUpperCase() : null }
+            : null;
+    }
+
+    return {
+        department: deptMatch ? deptMatch[1].toUpperCase() : null,
+        classNum: classNumMatch[1],
+        section: section
+    };
+}
+// Main input processing (updated for general queries and department filter)
+function processInput(input) {
+    const lowerInput = input.toLowerCase();
+
+    // Direct route query: "how to get from X to Y"
+    const directRouteMatch = lowerInput.match(/how\s+to\s+(?:get|go|reach)\s+from\s+(.+?)\s+to\s+(.+?)(?:\?)?/i);
+    if (directRouteMatch) {
+        const startName = directRouteMatch[1].trim();
+        const destName = directRouteMatch[2].trim();
+        const startPlace = allPlaces.find(p => p.name.toLowerCase().includes(startName.toLowerCase()));
+        const destPlace = allPlaces.find(p => p.name.toLowerCase().includes(destName.toLowerCase()));
+        if (startPlace && destPlace) {
+            selectedStart = startPlace;
+            selectedDest = destPlace;
+            appendBotMessage(`Finding route from "${startPlace.name}" to "${destPlace.name}"...`);
+            mode = 'route';
+            state = 'route_show_result';
+            requestRouteAndShowMap();
+            return;
+        } else {
+            appendBotMessage(`Couldn't identify places for "${startName}" or "${destName}". Try exact names or use 'route' for interactive selection.`);
+            return;
+        }
+    }
+
+    // Flexible classroom query (filter by department if set)
+    const classInfo = extractClassInfo(input);
+    if (classInfo) {
+        const classNum = classInfo.classNum;
+        const section = classInfo.section;
+        let filteredAllots = allClassAllotments;
+        if (currentDept) {
+            filteredAllots = allClassAllotments.filter(c => c.department === currentDept);  // Assume class_allotments has 'department' field
+        }
+        let foundClass = filteredAllots.find(c => c.class_number == classNum && c.section.toUpperCase() == section);
+        if (!foundClass) {
+            // Fallback: check if section field holds full ID like "7D"
+            const fullId = `${classNum}${section}`;
+            foundClass = filteredAllots.find(c => c.section && c.section.toUpperCase() == fullId);
+        }
+        if (foundClass) {
+            appendBotMessage(`Class ${classNum}${section} is located at ${foundClass.location || 'Unknown'}, Floor ${foundClass.floor || 'Unknown'}, Room ${foundClass.room || 'Unknown'}.`);
+            if (foundClass.lat && foundClass.lng) {
+                showClassroomOnMap(foundClass.lat, foundClass.lng, `Class ${classNum}${section}`);
+            }
+        } else {
+            // Show relevant sections for this class number (filtered)
+            const relevantSections = filteredAllots
+                .filter(c => (c.class_number && parseInt(c.class_number) === parseInt(classNum)) || (c.section && c.section.toUpperCase().startsWith(classNum)))
+                .map(c => c.section ? c.section.toUpperCase() : `${classNum}${c.section || ''}`)
+                .filter((v, i, a) => a.indexOf(v) === i);
+            const deptMsg = currentDept ? ` in ${currentDept}` : '';
+            appendBotMessage(`Sorry, no details found for class ${classNum}${section}${deptMsg}. Available for class ${classNum}: ${relevantSections.join(', ') || 'None'}.`);
+        }
+        mode = null;
+        state = 'idle';
+        return;
+    }
+
+    // Route request keyword checks (interactive flow)
+    if (lowerInput.includes("route") || lowerInput.includes("navigate") || lowerInput.includes("directions")) {
+        mode = 'route';
+        state = 'route_await_start_method';
+        appendBotMessage("Route Finder mode: Do you want me to detect your current location or select your starting point? (detect/select)");
+        dynamicArea.innerHTML = '';
+        return;
+    }
+
+    // Section input for classroom flow (single letter A-Z)
+    if (/^[a-z]$/.test(lowerInput) && !mode) {
+        mode = 'classroom';
+        state = 'classroom_await_section';
+        currentSection = lowerInput.toUpperCase();
+        // Proceed directly to handler (now filters by dept)
+        classroomFlowHandler(currentSection);
+        return;
+    }
+
+    // Handle route flow input
+    if (mode === 'route') {
+        routeFlowHandler(lowerInput);
+        return;
+    }
+
+    // Handle classroom flow input (updated for dept filter)
+    if (mode === 'classroom') {
+        classroomFlowHandler(lowerInput);
+        return;
+    }
+
+    // Fallback: Use backend API for other queries (general college info, including Principal, HODs, labs, workshops, etc.)
+    const payload = { question: input };
+    if (currentDept) {
+        payload.department = currentDept;  // Pass dept to backend for context-aware responses
+    }
+    fetch('/api/chatbot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    }).then(r => r.json()).then(data => {
+        appendBotMessage(data.answer || "Sorry, I couldn't process that. Try asking about a specific classroom like 'Where is 7C?', type 'route' for navigation, or inquire about college details like 'Who is the Principal?', 'HOD of CSE', 'CSE lab details', or 'workshops available'.");
+    }).catch(() => {
+        appendBotMessage("Sorry, something went wrong. Try 'where is 7C classroom?', 'route', 'Who is the Principal?', 'Who is the HOD of CSE?', 'What labs are in AIML?', or 'Tell me about workshops'.");
+    });
+}
+
+// ROUTE MODE FUNCTIONS
+function routeFlowHandler(input) {
+    if (state === 'route_await_start_method') {
+        if (input === 'detect') {
+            appendBotMessage("Detecting your location...");
+            detectLocationForRoute();
+        } else if (input === 'select') {
+            appendBotMessage("Please select your starting place:");
+            showStartDropdown();
+            state = 'route_await_start_selected';
+        } else {
+            appendBotMessage("Please respond with 'detect' or 'select'.");
+        }
+    } else if (state === 'route_await_start_selected') {
+        // Handled by dropdown onchange
+        return;
+    } else if (state === 'route_await_dest') {
+        // Handled by dropdown onchange
+        return;
+    }
+}
+
+function detectLocationForRoute() {
+    if (!navigator.geolocation) {
+        appendBotMessage("Geolocation not supported by your browser.");
+        state = 'route_await_start_method';
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        appendBotMessage(`Location detected: (${lat.toFixed(6)}, ${lng.toFixed(6)})`);
+        let nearest = findNearestPlace(lat, lng);
+        if (nearest) {
+            selectedStart = nearest;
+            appendBotMessage(`Your starting point is set to: ${nearest.name}`);
+            showDestinationDropdown();
+            state = 'route_await_dest';
+        } else {
+            appendBotMessage("No campus places found. Please select start manually.");
+            showStartDropdown();
+            state = 'route_await_start_selected';
+        }
+    }, err => {
+        appendBotMessage("Unable to get your location: " + err.message);
+        showStartDropdown();
+        state = 'route_await_start_selected';
+    });
+}
+
+function findNearestPlace(lat, lng) {
+    let minDist = Infinity;
+    let nearest = null;
+    allPlaces.forEach(p => {
+        const d = Math.sqrt(Math.pow(lat - p.lat, 2) + Math.pow(lng - p.lng, 2));
+        if (d < minDist) {
+            minDist = d;
+            nearest = p;
+        }
+    });
+    return nearest;
+}
+
+function showStartDropdown() {
+    dynamicArea.innerHTML = '';
+    let select = createSelect(allPlaces, '-- Select Start --');
+    select.onchange = () => {
+        if (select.value) {
+            selectedStart = allPlaces.find(p => p._id === select.value);
+            appendBotMessage(`Starting point set to: ${selectedStart.name}`);
+            dynamicArea.innerHTML = '';
+            showDestinationDropdown();
+            state = 'route_await_dest';
+        }
+    };
+    dynamicArea.appendChild(select);
+}
+
+function showDestinationDropdown() {
+    appendBotMessage("Please select your destination place:");
+    let select = createSelect(allPlaces, '-- Select Destination --');
+    select.onchange = () => {
+        if (select.value) {
+            selectedDest = allPlaces.find(p => p._id === select.value);
+            appendBotMessage(`Destination set to: ${selectedDest.name}`);
+            dynamicArea.innerHTML = '';
+            state = 'route_show_result';
+            requestRouteAndShowMap();
+        }
+    };
+    dynamicArea.appendChild(select);
+}
+
+function createSelect(places, placeholder) {
+    let select = document.createElement('select');
+    select.style.padding = '10px 16px';
+    select.style.borderRadius = '8px';
+    select.style.marginTop = '8px';
+    select.style.width = '100%';
+    select.style.border = '1px solid #ccc';
+    select.style.fontFamily = "'Roboto', sans-serif";
+    select.style.fontSize = '14px';
+    select.innerHTML = `<option value="">${placeholder}</option>` + places.map(p => `<option value="${p._id}">${p.name}</option>`).join('');
+    return select;
+}
+
+function requestRouteAndShowMap() {
+    if (!selectedStart || !selectedDest) {
+        appendBotMessage("Starting point or destination is missing.");
+        clearMap();
+        return;
+    }
+    fetch('/api/routes').then(r => r.json()).then(routes => {
+        let route = routes.find(r =>
+            (r.start === selectedStart._id && r.end === selectedDest._id) ||
+            (r.start === selectedDest._id && r.end === selectedStart._id)
+        );
+        if (!route) {
+            appendBotMessage("No mapped route exists between those places.");
+            clearMap();
+            return;
+        }
+        appendBotMessage("Showing route on map...");
+        showMap(route.path, selectedStart, selectedDest);
+        appendBotMessage("Type 'route' to find another campus route, ask about a classroom, or inquire about college info like Principal, HODs, labs, or workshops.");
+        state = 'idle';
+        mode = null;
+    }).catch(() => {
+        appendBotMessage("Failed to load route data.");
+        clearMap();
+    });
+}
+
+// CLASSROOM MODE FUNCTIONS (updated for dept filter)
+function classroomFlowHandler(input) {
+    let filteredAllots = allClassAllotments;
+    if (currentDept) {
+        filteredAllots = allClassAllotments.filter(c => c.department === currentDept);  // Assume 'department' field exists
+    }
+    if (state === 'classroom_await_section') {
+        currentSection = input.toUpperCase();
+        const classes = filteredAllots.filter(c => c.section.toUpperCase() === currentSection);
+        if (classes.length === 0) {
+            const deptMsg = currentDept ? ` in ${currentDept}` : '';
+            appendBotMessage(`No classes found for section ${currentSection}${deptMsg}. Please enter a valid section (A, B, C, etc.).`);
+            return;
+        }
+        const deptMsg = currentDept ? ` in ${currentDept}` : '';
+        appendBotMessage(`Found ${classes.length} classes in section ${currentSection}${deptMsg}. Select your class:`);
+        showClassSelection(classes);
+        state = 'classroom_await_class';
+    } else if (state === 'classroom_await_class') {
+        // Fallback for full ID in section
+        let cls = filteredAllots.find(c => c.section.toUpperCase() === currentSection && c.class_number === input);
+        if (!cls) {
+            const fullId = `${input}${currentSection}`;
+            cls = filteredAllots.find(c => c.section && c.section.toUpperCase() === fullId);
+        }
+        if (!cls) {
+            const deptMsg = currentDept ? ` in ${currentDept}` : '';
+            appendBotMessage(`Class "${input}" not found in section ${currentSection}${deptMsg}. Try again.`);
+            return;
+        }
+        selectedClass = cls;
+        appendBotMessage(`Classroom for class ${cls.class_number || input}${currentSection} in Section ${cls.section || currentSection} is: ${cls.location || 'Unknown'}, Floor ${cls.floor || 'Unknown'}, Room ${cls.room || 'Unknown'}.`);
+        if (cls.lat && cls.lng) {
+            showClassroomOnMap(cls.lat, cls.lng, `Class ${cls.class_number || input}${currentSection} Location`);
+        } else {
+            clearMap();
+        }
+        appendBotMessage("Type a section name (e.g., A) to find other classrooms, 'route' to switch mode, or ask general questions about Principal, HODs, labs, or workshops.");
+        state = 'idle';
+        mode = null;
+    }
+}
+
+function showClassSelection(classes) {
+    dynamicArea.innerHTML = '';
+    const ul = document.createElement('ul');
+    ul.style.listStyle = 'none';
+    ul.style.paddingLeft = '0';
+    ul.style.color = '#0033a0';
+    ul.style.maxHeight = '140px';
+    ul.style.overflowY = 'auto';
+    ul.style.fontFamily = "'Roboto', sans-serif";
+    classes.forEach(c => {
+        const li = document.createElement('li');
+        li.style.padding = '8px 12px';
+        li.style.cursor = 'pointer';
+        li.style.borderRadius = '6px';
+        li.style.marginBottom = '4px';
+        li.style.background = '#f8f9ff';
+        li.style.transition = 'background 0.3s';
+        li.textContent = `Class: ${c.class_number}`;
+        li.onclick = () => {
+            appendUserMessage(c.class_number);
+            processInput(c.class_number);
+            dynamicArea.innerHTML = '';
+        };
+        li.onmouseover = () => { li.style.background = '#e3f2fd'; };
+        li.onmouseout = () => { li.style.background = '#f8f9ff'; };
+        ul.appendChild(li);
+    });
+    dynamicArea.appendChild(ul);
+}
+
+// MAP HELPERS (updated styling)
+function clearMap() {
+    mapContainer.style.display = 'none';
+    if (map) {
+        map.eachLayer(layer => { if (!layer._url) map.removeLayer(layer); });
+        map.remove();
+        map = null;
+    }
+    startMarker = null;
+    destMarker = null;
+    routeLayer = null;
+    classMarker = null;
+}
+
+function showMap(pathCoords, start, dest) {
+    mapContainer.style.display = 'block';
+    setTimeout(() => {
+        if (!map) {
+            map = L.map('routeMap').setView([start.lat, start.lng], 18);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+        } else {
+            map.setView([start.lat, start.lng], 18);
+            map.invalidateSize();
+        }
+        if (routeLayer) map.removeLayer(routeLayer);
+        if (startMarker) map.removeLayer(startMarker);
+        if (destMarker) map.removeLayer(destMarker);
+
+        routeLayer = L.polyline(pathCoords, { color: '#0033a0', weight: 5 }).addTo(map);
+        startMarker = L.marker([start.lat, start.lng]).addTo(map).bindPopup(`Start: ${start.name}`).openPopup();
+        destMarker = L.marker([dest.lat, dest.lng]).addTo(map).bindPopup(`Destination: ${dest.name}`);
+        map.fitBounds(routeLayer.getBounds());
+    }, 200);
+}
+
+function showClassroomOnMap(lat, lng, popupText) {
+    mapContainer.style.display = 'block';
+    setTimeout(() => {
+        if (!map) {
+            map = L.map('routeMap').setView([lat, lng], 18);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+        } else {
+            map.setView([lat, lng], 18);
+            map.invalidateSize();
+        }
+        if (classMarker) map.removeLayer(classMarker);
+        classMarker = L.marker([lat, lng]).addTo(map).bindPopup(popupText).openPopup();
+    }, 200);
+}
+</script>
+{% endblock %}

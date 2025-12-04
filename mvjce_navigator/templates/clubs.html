@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVJCE Student Clubs</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1b2d49;
+        }
+
+        /* HEADER */
+        .header {
+            background: #153269;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.13);
+            position: sticky;
+            top: 0;
+            padding: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 22px 24px;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            height: 48px;
+            width: auto;
+        }
+        .header-title {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .header-sub {
+            font-size: 1.15rem;
+            margin-top: 4px;
+            opacity: 0.93;
+            font-weight: 500;
+        }
+
+        @media (max-width:700px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 4px;
+                padding: 14px 10px;
+                align-items: flex-start;
+            }
+            .logo {
+                height: 38px;
+            }
+            .header-title { font-size: 1.3rem; }
+            .header-sub { font-size: 1rem; }
+        }
+
+        /* ZIG-ZAG SECTIONS */
+        .section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 5%;
+            gap: 45px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section:nth-of-type(even) {
+            flex-direction: row-reverse;
+            background: #ffffff;
+        }
+        .section:nth-of-type(odd) {
+            background: #e8eefc;
+        }
+        .section-img {
+            width: 44%;
+            min-width: 240px;
+            max-width: 420px;
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+        }
+        .info {
+            flex: 1;
+            min-width: 245px;
+        }
+        .info h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #153269;
+            font-weight: 700;
+        }
+        .info p {
+            font-size: 17px;
+            line-height: 1.75;
+        }
+        .details {
+            font-size: 15px;
+            opacity: 0.88;
+            margin-top: 7px;
+            color: #274b8a;
+        }
+
+        @media (max-width:950px) {
+            .section{
+                flex-direction: column !important;
+                padding:44px 4%;
+                gap:20px;
+            }
+            .section-img {
+                width:100%;
+                max-width:100%;
+            }
+        }
+
+        /* ACTIVITIES / CLUBS LIST */
+        .activities {
+            padding: 50px 10%;
+            background: #ffffff;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .activities h2 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #153269;
+            font-weight: 700;
+        }
+        .activities ul {
+            font-size: 18px;
+            line-height: 1.9;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #274b8a;
+        }
+        .activities ul li {
+            margin-bottom: 10px;
+            background: #e8eefc;
+            padding: 12px 18px;
+            border-radius: 7px;
+        }
+        .activities ul li strong {
+            color: #153269;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #153269;
+            color: white;
+            text-align: center;
+            padding: 18px 12px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        footer p {
+            margin: 4px 0;
+        }
+        footer a {
+            color: #ffdd57;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <img class="logo" src="/static/images/mvj.webp" alt="MVJ Logo" />
+            <div>
+                <div class="header-title">MVJ College of Engineering</div>
+                <div class="header-sub">Student Clubs & Activities</div>
+            </div>
+        </div>
+    </header>
+
+        <!-- SECTION 1: Club Collage -->
+    <div class="section">
+        <img src="/static/images/clubs.jpg" class="section-img" alt="MVJCE Clubs Collage">
+        <div class="info">
+            <h2>Vibrant Campus Clubs</h2>
+            <p>
+                MVJCE hosts a diverse range of student clubs that encourage creativity, leadership, communication, and technical excellence through year-round events and activities.
+            </p>
+            <div class="details">
+                Cultural, literary, technical and professional clubs | Open to students from all branches
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: Cultural & Literary Clubs -->
+    <div class="section">
+        <img src="/static/images/dhwani.jpg" class="section-img" alt="Cultural and Literary Clubs">
+        <div class="info">
+            <h2>Cultural & Literary Expression</h2>
+            <p>
+                Clubs like Saahitya, Aakriti and RaagAbhinaya provide platforms for writing, art, theatre and music, helping students showcase their talent on stage and in print.
+            </p>
+            <div class="details">
+                Saahitya – literary activities | Aakriti – arts & creativity | RaagAbhinaya – music & performance
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: Technical & Innovation Clubs -->
+    <div class="section">
+        <img src="/static/images/innovationclub.jpg" class="section-img" alt="Technical Clubs">
+        <div class="info">
+            <h2>Technical & Innovation Clubs</h2>
+            <p>
+                VertechX and other technical clubs organize hackathons, workshops and project expos that help students build engineering skills beyond the regular curriculum.
+            </p>
+            <div class="details">
+                Technical fests | Hands-on workshops | Project showcases and competitions
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: Communication & Professional Clubs -->
+    <div class="section">
+        <img src="/static/images/toastmaster.jpg" class="section-img" alt="Professional and Communication Clubs">
+        <div class="info">
+            <h2>Communication & Leadership</h2>
+            <p>
+                Toastmasters MVJCE, Swayam and TEDx MVJCE focus on public speaking, leadership and idea-sharing, enabling students to gain confidence and a global outlook.
+            </p>
+            <div class="details">
+                Toastmasters – structured public speaking | Swayam & TEDx MVJCE – talks, discussions, and events
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVITIES / CLUBS LIST -->
+    <div class="activities">
+        <h2>Key Student Clubs at MVJCE</h2>
+        <ul>
+            <li><strong>Saahitya:</strong> Literary club that promotes creative writing, debates, poetry and reading culture.</li>
+            <li><strong>Aakriti:</strong> Art and creativity club conducting sketching, painting and design-based activities.</li>
+            <li><strong>Dhwani:</strong> Music and cultural club that manages performances, band events and cultural evenings.</li>
+            <li><strong>VertechX:</strong> National-level technical fest and club encouraging innovation and engineering projects.</li>
+            <li><strong>Swayam:</strong> Student platform for discussions, social initiatives and personality development.</li>
+            <li><strong>Toastmasters MVJCE:</strong> Communication and leadership club affiliated to Toastmasters International.</li>
+            <li><strong>TEDx MVJCE:</strong> Independently organized TEDx platform where speakers share ideas and experiences.</li>
+            <li><strong>RaagAbhinaya:</strong> Performing arts club for music, dance and stage shows during college events.</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 MVJ College of Engineering | Student Clubs & Activities Overview</p>
+        <p>To get more information, click the link below:</p>
+        <p>
+            <a href="https://mvjce.edu.in/campus-life/clubs-activities/" target="_blank" rel="noopener noreferrer">
+                MVJCE Clubs & Activities – Official Page
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>

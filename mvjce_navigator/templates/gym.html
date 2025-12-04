@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVJCE Gym</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f7f9fc;
+            color: #222;
+        }
+
+        /* HEADER */
+        .header {
+            background: #153269;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.13);
+            position: sticky;
+            top: 0;
+            padding: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 22px 24px;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            height: 48px;
+            width: auto;
+        }
+        .header-title {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .header-sub {
+            font-size: 1.15rem;
+            margin-top: 4px;
+            opacity: 0.93;
+            font-weight: 500;
+        }
+
+        @media (max-width:700px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 4px;
+                padding: 14px 10px;
+                align-items: flex-start;
+            }
+            .logo {
+                height: 38px;
+            }
+            .header-title { font-size: 1.3rem; }
+            .header-sub { font-size: 1rem; }
+        }
+
+        /* ZIG ZAG SECTION */
+        .section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 5%;
+            gap: 40px;
+        }
+
+        .section:nth-of-type(even) {
+            flex-direction: row-reverse;
+            background: #ffffff;
+        }
+
+        .section:nth-of-type(odd) {
+            background: #eef3fb;
+        }
+
+        .section img {
+            width: 45%;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            object-fit: cover;
+        }
+
+        .section .text {
+            flex: 1;
+        }
+
+        .section .text h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #003e92;
+        }
+
+        .section .text p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* SUMMARY LIST */
+        .summary {
+            padding: 50px 10%;
+            background: #ffffff;
+        }
+
+        .summary h2 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #003e92;
+        }
+
+        .summary ul {
+            font-size: 18px;
+            line-height: 1.9;
+        }
+
+        .summary ul li {
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #153269;
+            color: white;
+            text-align: center;
+            padding: 18px 12px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        footer p {
+            margin: 4px 0;
+        }
+        footer a {
+            color: #ffdd57;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <img class="logo" src="/static/images/mvj.webp" alt="MVJ Logo" />
+            <div>
+                <div class="header-title">MVJ College of Engineering</div>
+                <div class="header-sub">Fitness & Wellness Gym</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ZIG ZAG SECTIONS -->
+
+    <div class="section">
+        <img src="/static/images/gym1.jpg" alt="Gym View 1">
+
+        <div class="text">
+            <h2>Well-Equipped Wellness Space</h2>
+            <p>
+                The college gym is a dedicated wellness space that supports the physical and
+                mental well-being of students, helping them balance academics with fitness.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <img src="/static/images/gym2.jpg" alt="Gym View 2">
+
+        <div class="text">
+            <h2>Spacious & Modern Fitness Facility</h2>
+            <p>
+                The fully air-conditioned fitness centre spans around 3500 sq. ft. and offers
+                modern cardio and strength training equipment comparable to commercial gyms in the city.
+            </p>
+        </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+        <h2>Gym Features & Highlights</h2>
+        <ul>
+            <li>Equipped with modern cardio and strength training machines.</li>
+            <li>Dedicated zones for strength workouts, cardio routines, and yoga practice.</li>
+            <li>Air-conditioned space designed for comfort during workouts.</li>
+            <li>Scheduled access with ID-based entry for added safety.</li>
+            <li>Trainer support available to guide workouts and routines.</li>
+            <li>Open for both faculty and students to promote campus-wide wellness.</li>
+            <li>Separate shower and locker room facilities for men and women.</li>
+            <li>Maintained with high standards of hygiene and cleanliness.</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 MVJ College of Engineering | Fitness & Wellness Gym</p>
+        <p>To get more information, click the link below:</p>
+        <p>
+            <a href="https://mvjce.edu.in/campus-life/facilities/" target="_blank" rel="noopener noreferrer">
+                MVJCE Facilities – Fitness Centre Details
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>

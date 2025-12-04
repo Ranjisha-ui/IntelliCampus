@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f9fbff;
+}
+.main-wrapper {
+    display: flex;
+    gap: 0;
+}
+.sidebar {
+    width: 340px;
+    min-height: 90vh;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 18px rgba(49, 70, 104, 0.13);
+    padding: 30px 18px 24px 18px;
+    margin: 24px 0 24px 24px;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-title {
+    font-size: 24px;
+    color: #153269;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+.sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+.sidebar-btn {
+    background-color: #299ce6;
+    color: #fff;
+    font-weight: 500;
+    border: none;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.2s;
+    text-align: left;
+}
+.sidebar-btn:hover,
+.sidebar-btn.selected {
+    background-color: #176ab6;
+}
+.content-area {
+    flex: 1;
+    padding: 32px 36px 32px 16px;
+    margin: 24px 24px 24px 0;
+}
+.navigator-card {
+    background: #fff;
+    padding: 18px 20px 0px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    margin-bottom: 0px;
+}
+.page-title {
+    color: #153269;
+    font-size: 23px;
+    font-weight: 590;
+    margin-bottom: 14px;
+    position: relative;
+    top: -4vh;
+}
+.navigator-label {
+    font-size: 15px;
+    color: #153269;
+    font-weight: 500;
+    margin-right: 5px;
+    position: relative;
+    top: -4vh;
+}
+.navigator-select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #b7c0d3;
+    background: #f9fbff;
+    font-size: 14px;
+    min-width: 155px;
+    margin-right: 14px;
+    position: relative;
+    top: -4vh;
+}
+.btn-main {
+    background-color: #153269;
+    color: white;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    margin-left: 10px;
+    transition: background 0.2s;
+    position: relative;
+    top: -4vh;
+}
+.btn-main:hover {
+    background-color: #176ab6;
+    transform: scale(1.03);
+}
+.btn-secondary {
+    background-color: #299ce6;
+    color: white;
+    padding: 7px 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-right: 10px;
+    transition: background 0.16s;
+    font-weight: 500;
+    position: relative;
+    top: -4vh;
+}
+.btn-secondary:hover {
+    background-color: #176ab6;
+}
+.map-container {
+    border: 2px solid #153269;
+    border-radius: 10px;
+    height: 70vh;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    margin-top: 8px;
+}
+</style>
+
+<div class="main-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-title">Campus Locations</div>
+        <div class="sidebar-list" id="sidebar-list">
+            {% for place in places %}
+            <button class="sidebar-btn" 
+                data-id="{{ place._id }}"
+                onclick="selectPlace('{{ place._id }}')">{{ place.name }}</button>
+            {% endfor %}
+        </div>
+    </aside>
+    <div class="content-area">
+        <h2 class="page-title">MVJCE Campus Navigator</h2>
+        <div class="navigator-card">
+            <label class="navigator-label">From</label>
+            <select id="fromPlace" class="navigator-select">
+                <option value="">Select</option>
+                {% for place in places %}
+                <option value="{{ place._id }}">{{ place.name }}</option>
+                {% endfor %}
+            </select>
+            <button onclick="useCurrentLocation()" class="btn-secondary">Use My Location</button>
+            <label class="navigator-label" style="margin-left: 16px;">To</label>
+            <select id="toPlace" class="navigator-select">
+                <option value="">Select</option>
+                {% for place in places %}
+                <option value="{{ place._id }}">{{ place.name }}</option>
+                {% endfor %}
+            </select>
+            <button onclick="showRoute()" class="btn-main">Go</button>
+        </div>
+        <div class="map-container">
+            <div id="map" style="width:100%; height:100%;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet CSS & JS -->
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    // Set initial map view to college coordinates
+    var map = L.map('map').setView([12.985026, 77.762330], 17);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var places = {{ places|tojson }};
+    var fromDropdown = document.getElementById('fromPlace');
+    var toDropdown = document.getElementById('toPlace');
+    var markers = [];
+    var markerMap = {}; // Map _id to marker
+
+    // Create markers and index them for fast lookup
+    places.forEach(function(place) {
+        var marker = L.marker([place.lat, place.lng])
+            .addTo(map)
+            .bindPopup("<b>" + place.name + "</b>");
+        markers.push(marker);
+        markerMap[place._id] = marker;
+    });
+
+    function distance(lat1, lon1, lat2, lon2) {
+        var dLat = lat1 - lat2;
+        var dLon = lon1 - lon2;
+        return Math.sqrt(dLat * dLat + dLon * dLon);
+    }
+
+    function useCurrentLocation() {
+        if (!navigator.geolocation) {
+            alert("Your browser does not support location access.");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(function(position) {
+            var userLat = position.coords.latitude;
+            var userLng = position.coords.longitude;
+
+            var nearestPlace = null;
+            var minDist = Infinity;
+
+            places.forEach(function(place) {
+                var dist = distance(userLat, userLng, place.lat, place.lng);
+                if (dist < minDist) {
+                    minDist = dist;
+                    nearestPlace = place;
+                }
+            });
+
+            if (nearestPlace) {
+                fromDropdown.value = nearestPlace._id;
+                markerMap[nearestPlace._id].openPopup();
+                map.setView([nearestPlace.lat, nearestPlace.lng], 18);
+                highlightSidebarButton(nearestPlace._id);
+                alert("Nearest campus location set: " + nearestPlace.name);
+            }
+        });
+    }
+
+    var routeLayer = null;
+
+    function showRoute() {
+        var fromId = fromDropdown.value;
+        var toId = toDropdown.value;
+
+        if (!fromId || !toId) {
+            alert("Please select both locations.");
+            return;
+        }
+
+        if (routeLayer) map.removeLayer(routeLayer);
+
+        fetch("/api/routes")
+            .then(res => res.json())
+            .then(routes => {
+                var route = routes.find(r => r.start === fromId && r.end === toId);
+
+                if (!route) {
+                    alert("No direct route found.");
+                    return;
+                }
+
+                routeLayer = L.polyline(route.path, { color: "red", weight: 4 }).addTo(map);
+                map.fitBounds(routeLayer.getBounds());
+            });
+    }
+
+    // Sidebar button sets 'from' dropdown and focuses map
+    function selectPlace(placeId) {
+        fromDropdown.value = placeId;
+        var place = places.find(pl => pl._id === placeId);
+        if (place && markerMap[placeId]) {
+            map.setView([place.lat, place.lng], 18);
+            markerMap[placeId].openPopup();
+        }
+        highlightSidebarButton(placeId);
+    }
+
+    // Highlight selected sidebar button
+    function highlightSidebarButton(selectedId) {
+        var allBtns = document.querySelectorAll('.sidebar-btn');
+        allBtns.forEach(function(btn) {
+            if (btn.getAttribute('data-id') === selectedId) {
+                btn.classList.add('selected');
+            } else {
+                btn.classList.remove('selected');
+            }
+        });
+    }
+</script>
+
+{% endblock %}

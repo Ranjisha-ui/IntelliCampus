@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVJCE Canteen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f7f9fc;
+            color: #222;
+        }
+        .header {
+            background: linear-gradient(to right, #003e92, #005ad5);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.19);
+            padding: 0;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .header-inner {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 24px 24px;
+        }
+        .logo {
+            height: 44px;
+            width: auto;
+            margin-right: 14px;
+        }
+        .header-title {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+        }
+        .header-sub {
+            font-size: 1.13rem;
+            margin-top: 4px;
+            letter-spacing: 0.14px;
+            opacity: 0.92;
+            font-weight: 500;
+        }
+        @media (max-width:700px) {
+            .header-inner{ flex-direction:column; gap:4px; padding:16px 10px;}
+            .logo{height:32px;}
+            .header-title{font-size:1.10rem;}
+        }
+
+        .section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 5%;
+            gap: 42px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section:nth-child(even) {
+            flex-direction: row-reverse;
+            background: #ffffff;
+        }
+        .section:nth-child(odd) {
+            background: #eef3fb;
+        }
+        .section-img {
+            width: 45%;
+            min-width: 220px;
+            max-width: 430px;
+            border-radius: 16px;
+            box-shadow: 0 7px 24px rgba(0,0,0,0.10);
+            object-fit: cover;
+        }
+        .text {
+            flex: 1;
+        }
+        .text h2 {
+            font-size: 27px;
+            margin-bottom: 14px;
+            color: #005ad5;
+            font-weight: 700;
+        }
+        .text p {
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .details {
+            font-size: 15px;
+            color: #307ab2;
+            opacity: 0.88;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width:900px){
+            .section{ flex-direction:column!important; padding:34px 10px; gap:20px;}
+            .section-img{width:100%; max-width:100%;}
+        }
+
+        .summary {
+            padding: 45px 10%;
+            background: #ffffff;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .summary h2 {
+            font-size: 27px;
+            text-align: center;
+            margin-bottom: 24px;
+            color: #003e92;
+            font-weight: 700;
+        }
+        .summary ul {
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 820px;
+            margin: 0 auto;
+            color: #233e62;
+        }
+        .summary ul li {
+            margin-bottom: 10px;
+            background: #f3f6fa;
+            padding: 10px 17px;
+            border-radius: 6px;
+        }
+        .summary ul li strong {
+            color: #005ad5;
+        }
+
+        footer {
+            background: #003e92;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-inner">
+            <img class="logo" src="/static/images/mvj.webp" alt="MVJCE Logo" />
+            <div>
+                <div class="header-title">MVJ College of Engineering</div>
+                <div class="header-sub">Pure Vegetarian Canteen & Campus Dining</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTIONS with actual images and information -->
+     <div class="section">
+        <img class="section-img" src="/static/images/canteen1.jpg" alt="Main Block Canteen Entry">
+        <div class="text">
+            <h2>Main Block - Proximity</h2>
+            <p>
+                The canteen is located near the central academic blocks, making it easily reachable for both students and faculty. Its position in the heart of campus ensures that meals and snacks are available throughout the day without long walks.
+            </p>
+            <div class="details">A key gathering spot for intra-college events and meetups.</div>
+        </div>
+    </div>
+    <div class="section">
+        <img class="section-img" src="/static/images/canteen2.jpg" alt="Outdoor Covered Seating">
+        <div class="text">
+            <h2>Open-Air Dining Zone</h2>
+            <p>
+                The canteen features a spacious semi-open area with covered roofing and robust benches, letting students socialize and dine in fresh air while protected from the elements. Natural light and greenery give it a relaxed ambiance perfect for group study, snacking, and discussions.
+            </p>
+            <div class="details">Seasonal events and daily meals served in an informal, lively setup.</div>
+        </div>
+    </div>
+    <div class="section">
+        <img class="section-img" src="/static/images/canteen3.jpg" alt="Nescafe Coffee Counter">
+        <div class="text">
+            <h2>Nescafe Campus Outlet</h2>
+            <p>
+                The popular Nescafe stall serves coffee, tea, cold beverages, and snacks. Located conveniently among trees on campus, it's a favorite pit-stop for students looking for a quick refreshment between classes or while relaxing outdoors. The menu remains budget-friendly for all.
+            </p>
+            <div class="details">Open throughout the day with rotating snack options.</div>
+        </div>
+    </div>
+    <div class="section">
+        <img class="section-img" src="/static/images/canteen4.jpg" alt="Canteen Approach and Surroundings">
+        <div class="text">
+            <h2>Canteen Approach & Greenery</h2>
+            <p>
+                The canteen is nestled within lush greenery, providing a tranquil path and shaded entry. Students appreciate the landscaped walkways, which ensure a healthy, fresh atmosphere around the dining areas.
+            </p>
+            <div class="details">Campus landscaping supports well-being and sustainability.</div>
+        </div>
+    </div>
+    <div class="section">
+        <img class="section-img" src="/static/images/canteen5.jpg" alt="Indoor Main Canteen View">
+        <div class="text">
+            <h2>Indoor Food Court Seating</h2>
+            <p>
+                The campus canteen's indoor area provides comfortable seating for large groups. Modern seating, clean floors, and excellent lighting make it easy for students to enjoy meals and relax between classes. Hygiene and cleanliness are strictly maintained by dedicated staff.
+            </p>
+            <div class="details">Easily accessible from academic blocks; operational all college hours.</div>
+        </div>
+    </div>
+    <div class="section">
+        <img class="section-img" src="/static/images/canteen6.jpg" alt="Snack Shop Counter">
+        <div class="text">
+            <h2>Campus Snack Counter</h2>
+            <p>
+                The snack shop provides light refreshments, chips, cold drinks, and instant foods right next to the canteen. It's a popular choice for students during short breaks or when attending campus events after class hours.
+            </p>
+            <div class="details">Affordable pricing, quick service, and wide variety.</div>
+        </div>
+    </div>
+
+    <!-- SUMMARY BOX -->
+    <div class="summary">
+        <h2>What the Canteen Offers</h2>
+        <ul>
+            <li><strong>Pure Vegetarian Meals:</strong> Extensive menu with south Indian dishes, snacks, beverages, and daily specials.</li>
+            <li><strong>Cleanliness:</strong> Hygienic environment ensured by daily cleaning schedules and regular quality checks.</li>
+            <li><strong>Affordability:</strong> Student-friendly rates, affordable combos and economical pricing.</li>
+            <li><strong>Environment:</strong> Indoor air-conditioned seating plus outdoor covered and green dining zones.</li>
+            <li><strong>Accessibility:</strong> Open during all college hours; located close to main academic blocks for convenience.</li>
+            <li><strong>Quick Service:</strong> Experienced staff and well-organized counters minimize wait times during peak hours.</li>
+            <li><strong>Additional Outlets:</strong> Multiple coffee/snack kiosks complement the main canteen and offer variety.</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 MVJ College of Engineering | Pure Veg Canteen & Campus Dining
+    </footer>
+</body>
+</html>

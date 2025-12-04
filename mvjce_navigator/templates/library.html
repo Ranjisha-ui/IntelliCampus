@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MVJCE Central Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      line-height: 1.6;
+      color: #222;
+      background-color: #f5f7fb;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    header {
+      background: linear-gradient(135deg, #002b5c, #0067a3);
+      color: #fff;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      min-height: 74px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+    }
+    nav a {
+      margin-left: 18px;
+      font-size: 0.97rem;
+      font-weight: 500;
+      opacity: 0.9;
+      transition: opacity 0.18s;
+    }
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      padding: 40px 6%;
+      background-color: #e8f0ff;
+      align-items: center;
+    }
+    .hero-text h2 {
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+      color: #002b5c;
+    }
+    .hero-text p {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      background: #fff;
+      color: #002b5c;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: 1px solid #c4d6ff;
+    }
+    .hero-image {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    section {
+      padding: 40px 6%;
+    }
+    h3.section-title {
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+      color: #002b5c;
+      position: relative;
+    }
+    h3.section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 60px;
+      height: 3px;
+      background: #ff8c42;
+      border-radius: 10px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: flex-start;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      font-size: 0.95rem;
+    }
+    .card h4 {
+      margin-bottom: 10px;
+      color: #004178;
+    }
+    .highlight {
+      font-weight: 600;
+      color: #004178;
+    }
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .vision, .mission {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .mission ol {
+      margin-left: 18px;
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .gallery-item p {
+      padding: 8px 12px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #333;
+    }
+    .pill-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 0.8rem;
+      background: #f1f4ff;
+      border-radius: 20px;
+      padding: 4px 10px;
+      border: 1px solid #d4ddff;
+    }
+    /* Lightbox styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background: rgba(13,30,54,0.85);
+    }
+    .modal-content {
+      margin: 70px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 80vw;
+      max-height: 80vh;
+    }
+    .modal-img {
+      max-width: 80vw;
+      max-height: 70vh;
+      border-radius: 10px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.24);
+      background: #fff;
+    }
+    .modal-caption {
+      font-size: 1rem;
+      color: #eaeaea;
+      padding: 16px 14px 6px 14px;
+      text-align: center;
+      background: none;
+    }
+    .close-btn {
+      color: #f9fafb;
+      position: absolute;
+      top: 38px;
+      right: 48px;
+      font-size: 2.5rem;
+      font-family: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+      user-select: none;
+    }
+      /* FOOTER */
+        footer {
+            background: #153269;
+            color: white;
+            text-align: center;
+            padding: 18px 12px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        footer p {
+            margin: 4px 0;
+        }
+        footer a {
+            color: #ffdd57;
+            text-decoration: underline;
+        }
+    @media (max-width: 850px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 6%;
+      }
+      .header-left {
+        margin-bottom: 8px;
+      }
+      header h1 {
+        margin-bottom: 6px;
+      }
+      .hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 900px) {
+      .close-btn { right: 20px; font-size: 2rem;}
+      .modal-content { margin: 32px auto;}
+      .modal-img { max-width: 98vw; max-height: 50vh;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar with Logo and Navigation -->
+  <header>
+    <div class="header-left">
+      <img class="logo" src="/static/images/mvj.webp" alt="MVJ College Logo" />
+      <h1>MVJ College of Engineering</h1>
+    </div>
+    <nav>
+      <a href="#about-college">About</a>
+      <a href="#library">Central Library</a>
+      <a href="#vision-mission">Vision &amp; Mission</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <h2>MVJCE Central Library &amp; Information Centre</h2>
+      <p>
+        A hub of learning at MVJ College of Engineering, Whitefield, Bangalore –
+        supporting students, faculty, and researchers with rich print and digital resources.
+      </p>
+      <p class="highlight">
+        Ranked among the top 6 VTU engineering colleges for UG academic performance.
+      </p>
+      <span class="tag">15-acre Campus • Wi-Fi Enabled • Research Friendly</span>
+    </div>
+    <div class="hero-image">
+      <img src="/static/images/library_entrance.jpg" alt="MVJCE Central Library Entrance">
+    </div>
+  </section>
+
+  <!-- About College -->
+  <section id="about-college">
+    <h3 class="section-title">About MVJ College of Engineering</h3>
+    <div class="about-grid">
+      <div class="card">
+        <p>
+          Established in <span class="highlight">1982</span> as the flagship institution of
+          the Venkatesha Education Society, MVJCE imparts education in engineering,
+          management, and beyond. Located in Whitefield, Bangalore, the
+          <span class="highlight">15-acre campus</span> features state-of-the-art infrastructure
+          that enables progressive learning and holistic student development.
+        </p>
+        <br>
+        <p>
+          MVJCE is ranked among the <span class="highlight">top 6 Engineering Colleges for UG
+          Academic Performance under VTU</span>. The institution hosts campus learning centres
+          in collaboration with industry partners such as <span class="highlight">National Instruments</span>
+          and <span class="highlight">Infosys</span>, bridging academics with real-world exposure.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Programmes Offered</h4>
+        <p style="font-size:0.9rem;">
+          MVJCE offers a wide range of UG, PG and PhD programmes:
+        </p>
+        <div class="pill-row">
+          <span class="pill">AI &amp; ML</span>
+          <span class="pill">CSE / CSE (DS)</span>
+          <span class="pill">CSE (Design)</span>
+          <span class="pill">Information Science</span>
+          <span class="pill">ECE</span>
+          <span class="pill">VLSI &amp; ACT</span>
+          <span class="pill">Aerospace &amp; Aeronautical</span>
+          <span class="pill">EEE</span>
+          <span class="pill">Industrial IoT</span>
+          <span class="pill">Mechanical &amp; Civil</span>
+          <span class="pill">Chemical</span>
+          <span class="pill">M.Tech (AI &amp; DS / VLSI / ACT / CSE / Aero / Structural / Transportation)</span>
+          <span class="pill">MBA</span>
+          <span class="pill">PhD in multiple disciplines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Central Library -->
+  <section id="library">
+    <h3 class="section-title">MVJCE Central Library</h3>
+    <div class="two-cols">
+      <div class="card">
+        <h4>Library Overview</h4>
+        <p>
+          MVJCE Central Library is a dedicated knowledge centre designed to meet the
+          academic and research needs of students and faculty. Spread over
+          <span class="highlight">16,000 sq.ft.</span>, it houses a rich collection of books,
+          journals, magazines, project reports, back volumes, encyclopedias, CDs/DVDs,
+          audio/video cassettes, databases and a comprehensive question bank.
+        </p>
+        <br>
+        <p>
+          The library is fully automated with a modern library management system,
+          enabling seamless access to resources. Spacious, naturally ventilated
+          reading halls create a serene learning environment and support long hours
+          of self-study and research.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Digital &amp; Online Access</h4>
+        <p>
+          The Central Library has institutional membership with
+          <span class="highlight">DELNET</span> and subscriptions to the
+          <span class="highlight">VTU Consortium</span>. Each student and faculty member
+          is provided with unique login credentials to access e-journals, e-books
+          and online databases.
+        </p>
+        <br>
+        <p>
+          Dedicated <span class="highlight">Digital Library</span> systems, Wi-Fi connectivity,
+          and trained library staff ensure that the academic community gets quick,
+          guided access to both print and digital resources.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section id="vision-mission">
+    <h3 class="section-title">Vision &amp; Mission</h3>
+    <div class="two-cols">
+      <div class="vision">
+        <h4>Vision</h4>
+        <p style="margin-top:8px;">
+          “To make all the resources available, with the aid of innovative technology,
+          to all the students and staff for educational and research purposes.”
+        </p>
+      </div>
+      <div class="mission">
+        <h4>Mission</h4>
+        <ol>
+          <li>Provide integrated print and digital collections.</li>
+          <li>Establish resource-sharing partnerships with local and regional information providers.</li>
+          <li>Systematically collect and organize content in a single location, working towards a “single window” concept.</li>
+          <li>Disseminate knowledge by providing open access to institutional research output through self-archiving.</li>
+          <li>Develop learning environments that are instructive, conducive to study, and responsive to disciplinary needs.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h3 class="section-title">Library Facilities &amp; Spaces</h3>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="/static/images/dept_wise_book_rack.jpg" alt="Stacks and book racks">
+        <p>Well-classified stacks for all departments.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="/static/images/reading_hall.jpg" alt="Reading hall">
+        <p>Spacious, naturally lit reference &amp; reading hall.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="/static/images/entry_gate.jpg" alt="Entry gate with access control">
+        <p>Automated access control at the library entrance.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="/static/images/book_racks.jpg" alt="Department wise book racks">
+        <p>Department-wise shelves: Mathematics, Physics, Electronics and more.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="/static/images/digital_library.jpg" alt="Digital library systems">
+        <p>Dedicated Digital Library with internet-enabled systems.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="/static/images/reference_section.jpg" alt="Reference section">
+        <p>Reference Section for advanced and core texts.</p>
+      </div>
+      <div class="gallery-item">
+        <img src="/static/images/reading_area.jpg" alt="Reading hall view">
+        <p>Quiet and disciplined ambience for focused study.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox for gallery images -->
+  <div id="imgModal" class="modal">
+    <button class="close-btn" id="closeModal">&times;</button>
+    <div class="modal-content">
+      <img id="modalImg" class="modal-img" src="" alt="">
+      <div id="modalCaption" class="modal-caption"></div>
+    </div>
+  </div>
+  <script>
+    // Lightbox JS for gallery
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModal = document.getElementById('closeModal');
+    galleryItems.forEach(item => {
+      item.addEventListener('click', function() {
+        const img = item.querySelector('img');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modalCaption.textContent = item.querySelector('p').textContent;
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    closeModal.addEventListener('click', function() {
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+    });
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === "Escape") {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+
+  <footer>
+        <p>© 2025 MVJ College of Engineering | MVJCE Programs Overview</p>
+        <p>To get more information, click the link below:</p>
+        <p><a href="https://mvjce.edu.in/" target="_blank" rel="noopener noreferrer">MVJCE Detailed Information</a></p>
+    </footer>
+</body>
+</html>

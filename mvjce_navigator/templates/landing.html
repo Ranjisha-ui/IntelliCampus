@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MVJCE Navigator</title>
+    <!-- FontAwesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- CSS File -->
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* General resets */
+      html, body, #root, .app {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f9fafb;
+        color: #1e293b;
+        line-height: 1.6;
+      }
+      /* Header styling */
+      .header {
+  width: 100%;
+  background-color: #1e293b;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+/* LEFT: Logo */
+.header-left .logo {
+  height: 75px;
+}
+/* RESPONSIVE HEADER FIX FOR MOBILE */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 10px;
+    gap: 15px;
+  }
+
+  .header-left .logo {
+    height: 55px; /* smaller logo */
+  }
+
+  .header-center h2 {
+    font-size: 1.2rem; /* reduce welcome text size */
+    line-height: 1.4;
+  }
+
+  .header-right {
+    align-items: center;
+  }
+
+  .admin-btn {
+    font-size: 14px;
+    padding: 10px 22px;
+  }
+
+  .nav-links-right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-links-right a {
+    font-size: 0.9rem;
+    padding: 4px 8px;
+  }
+}
+
+/* FIX LARGE IMAGE OVERFLOW ON MOBILE */
+@media (max-width: 768px) {
+  .img {
+    height: 250px !important;
+    border-radius: 10px;
+  }
+}
+
+/* Founder Section Mobile Fix */
+@media (max-width: 768px) {
+  .aboutfounder {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .founderimg {
+    height: 180px;
+    width: 180px;
+  }
+
+  .founderInfo p {
+    font-size: 1rem;
+    text-align: justify;
+  }
+}
+
+/* CENTER: Welcome Message */
+.header-center h2 {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* RIGHT: Admin button + nav links */
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+      .mvjlogo img {
+        height: 80px;
+      }
+      /* Admin Button above welcome message */
+      .admin-btn {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    border: none;
+    border-radius: 50px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+.admin-btn:hover {
+    transform: translateY(-3px) scale(1.07);
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.55);
+}
+
+.admin-btn:active {
+    transform: scale(0.98);
+}
+
+      .welcomemsg {
+        text-align: center;
+      }
+      .welcomemsg h2 {
+        margin: 0;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      /* Navigation text links under welcome message */
+     .nav-links-right {
+    display: flex;            /* horizontal layout */
+    justify-content: flex-end; /* align to the right under admin button */
+    gap: 20px;                /* space between links */
+    margin-top: 10px;
+}
+
+.nav-links-right a {
+    color: #ffffff;           /* white text */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.nav-links-right a:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* subtle hover highlight */
+    transform: translateY(-2px);
+}
+
+
+      /* Hero Image */
+      .img {
+        width: 100%;
+        height: 600px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin: 20px 0;
+        box-shadow: 0 8px 20px rgba(30, 41, 59, 0.2);
+      }
+      @media (max-width: 780px){ .img{ height: 400px; } }
+      @media (max-width: 480px){ .img{ height: 250px; } }
+      /* Founder Section */
+      .aboutfounder {
+    display: flex;
+    gap: 30px;
+    padding: 20px 30px;
+    align-items: flex-start; /* aligns top of image and text */
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    flex-wrap: wrap;
+}
+
+.founderimg {
+    height: 250px;
+    width: 250px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex-shrink: 0; /* ensures image doesn't shrink */
+}
+
+.founderInfo {
+    flex: 1; /* takes remaining space */
+}
+
+.founderInfo p {
+    font-size: 1.15rem;
+    color: #374151;
+    text-align: justify;
+    margin: 0;
+}
+
+      /* Paragraph */
+      .mvjpara {
+    font-size: 1.15rem;          /* slightly smaller for readability */
+    line-height: 1.8;            /* improves spacing between lines */
+    max-width: 900px;            /* slightly narrower for easier reading */
+    margin: 0 auto 40px auto;    /* centers the paragraph */
+    padding: 0 20px;             /* less horizontal padding */
+    color: #333;                 /* darker for better contrast */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* modern readable font */
+    text-align: justify;          /* aligns both sides for neat look */
+    letter-spacing: 0.5px;        /* subtle spacing for readability */
+}
+.mvjpara a {
+    color: #1e3a8a;               /* makes links stand out */
+    text-decoration: underline;   /* clear link indication */
+    transition: color 0.3s;
+}
+.mvjpara a:hover {
+    color: #3b82f6;               /* subtle hover effect */
+}
+
+      /* Facility Name */
+      .facilityname h2 {
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: #334155;
+        margin-bottom: 25px;
+      }
+      /* Map Navigation */
+      #map-nav {
+        display: flex;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 20px auto 40px;
+        padding: 0 30px;
+        flex-wrap: wrap;
+      }
+      .mapbox1 {
+        height: 280px;
+        width: 280px;
+        border-radius: 20px;
+        background-image: url('/static/images/redmap.png');
+        background-size: cover;
+        background-position: center;
+        box-shadow: 0 6px 20px rgba(30,41,59,0.1);
+      }
+      .mapbox2 {
+        flex: 1 1 400px;
+        background: white;
+        padding: 20px 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      }
+     /* Parent container */
+.s2 {
+  display: flex;
+  gap: 15px;               /* perfect spacing */
+  justify-content: center; /* center align */
+  margin-top: 10px;
+}
+
+/* Button styling */
+.nav-btn {
+  padding: 10px 20px;
+  background: #1b60ff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.nav-btn:hover {
+  transform: scale(1.05);
+}
+
+      /* Facilities Grid */
+      .facilities {
+        max-width: 1200px;
+        margin: 0 auto 50px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 20px;
+        padding: 0 30px;
+      }
+      .facilities a{
+        text-decoration: none;
+      }
+      .facility1 {
+        background: white;
+        padding: 20px 10px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        transition: transform 0.25s ease;
+      }
+      .facility:hover {
+        transform: translateY(-5px);
+      }
+      .size {
+        font-size: 60px;
+        margin-bottom: 10px;
+        color: chocolate;
+      }
+      .class {
+        font-weight: 600;
+        font-size: 1.4rem;
+        color: brown;
+      }
+      #footer {
+        height: 60px;
+        background-color: #1e293b;
+        margin-top: 40px;
+      }
+/* Chatbot icon bottom-right */
+#chatbot-icon {
+  position: fixed;
+  bottom: 25px;
+  right: 25px; /* changed from left: 25px */
+  width: 60px;
+  height: 60px;
+  background-color: #153269;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(21, 50, 105, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+#chatbot-icon svg {
+  fill: white;
+  width: 30px;
+  height: 30px;
+}
+
+/* Chatbot modal popup on bottom-right */
+#chatbot-modal {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  right: 25px; /* changed from left: 25px */
+  width: 30%;
+  height: 80%;
+  max-width: 400px;
+  min-width: 300px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(21, 50, 105, 0.4);
+  z-index: 1200;
+  flex-direction: column;
+  overflow: hidden;
+  display: flex;
+}
+
+/* Responsive adjustments for modal */
+@media (max-width: 768px) {
+  #chatbot-modal {
+    width: 90%;
+    height: 70%;
+    right: 5%; /* changed from left: 5% */
+    bottom: 20px;
+  }
+}
+
+      /* Modal header */
+      #chatbot-header {
+        background-color: #153269;
+        color: white;
+        padding: 8px 12px;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #chatbot-close {
+        cursor: pointer;
+        font-size: 22px;
+        user-select: none;
+      }
+      /* Chatbot iframe container */
+      #chatbot-iframe {
+        flex-grow: 1;
+        border: none;
+        width: 100%;
+      }
+      /* Responsive adjustments for modal */
+      @media (max-width: 768px) {
+        #chatbot-modal {
+          width: 90%;
+          height: 70%;
+          left: 5%;
+          bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Header -->
+      <header class="header">
+  <div class="header-left">
+    <img class="logo" src="/static/images/mvj.webp" alt="MVJ Logo" />
+  </div>
+
+  <div class="header-center">
+    <h2 id="welmsg">Welcome to Intelli-Campus</h2>
+  </div>
+
+  <div class="header-right">
+    <a href="{{ url_for('login') }}">
+      <button class="admin-btn">Admin</button>
+    </a>
+
+    <!-- Navigation links under Admin button -->
+    <nav class="nav-links-right">
+      <a href="#home-section" class="nav-link">Home</a>
+      <a href="#navigation-section" class="nav-link">Navigation</a>
+      <a href="#facilities-section" class="nav-link">Facilities</a>
+    </nav>
+  </div>
+</header>
+
+
+      <!-- Home Section marker (for scrolling target) -->
+      <section id="home-section"></section>
+
+      <!-- Hero Image -->
+      <img
+        class="img"
+        src="/static/images/mvj_full_view.jpeg"
+        alt="MVJ College full view"
+      />
+
+      <!-- Founder Section -->
+      <section class="aboutfounder">
+        <img
+          class="founderimg"
+          src="/static/images/founderimage.webp"
+          alt="Founder"
+        />
+        <div class="founderInfo">
+          <p>
+            <b>Dr. Manikkudi Venkataramana Jayaraman (1928–1993)</b>, fondly known as Dr. M. V. Jayaraman, was the visionary founder of the MVJ educational institutions.
+                He was born on 17 May 1928 in Manikkudi, near Kumbakonam, Tamil Nadu, into a modest agricultural family.
+                Starting his career as a Tamil teacher in Karnataka, he later moved to Bangalore in 1968 and also taught Veena music to support his family.
+                In 1970, he founded the Venkatesha Education Society (VES), beginning with a Teacher Training College.
+                His vision emphasized integrity, leadership, social responsibility, and intellectual growth beyond academics.
+                In 1982, he established the MVJ College of Engineering, which became the flagship of VES.
+                Though he passed away in 1993, his legacy continues through MVJCE, MVJ Medical College, and annual Founder’s Day celebrations
+          </p>
+        </div>
+      </section>
+
+      <!-- Paragraph About MVJCE -->
+      <section class="mvjpara">
+        <p>
+          MVJ College of Engineering (MVJCE)</b> is a private autonomous institution established in 1982 by the Venkatesha Education Society. Located on a 15-acre campus in Whitefield, 
+            Bengaluru, it is affiliated with Visvesvaraya Technological University (VTU) and approved by AICTE. The college offers 15 undergraduate and 8 postgraduate programs across 
+            various engineering disciplines, along with Ph.D. programs in select areas. MVJCE was granted autonomous status in 2019, enhancing its academic flexibility and curriculum design.
+        </p>
+      </section>
+
+      <!-- Navigation Map -->
+      <div id="navigation-section" class="facilityname">
+        <h2>NAVIGATE INSIDE THE MVJCE</h2>
+      </div>
+
+      <div id="map-nav">
+        <div class="mapbox1"></div>
+        <div class="mapbox2">
+          <h3>Note:</h3>
+          <p>
+            Click here to navigate the College Campus (Engineering
+            block, AIML / DS, PU block, Canteen, Library, Hostel, Parking, and
+            more) And for queries click chatbot
+          </p>
+          <div class="s2">
+    <a href="{{ url_for('index') }}">
+        <button class="nav-btn">Navigation</button>
+    </a>
+
+    <a href="{{ url_for('chatbot') }}">
+        <button class="nav-btn">Chatbot</button>
+    </a>
+</div>
+
+        </div>
+      </div>
+
+      <!-- Facilities Inside -->
+      <div id="facilities-section" class="facilityname">
+        <h2>FACILITIES INSIDE THE MVJCE</h2>
+      </div>
+
+      <div class="facilities">
+        <a href="/programs" class="facilitylink">
+          <div class="facility1">
+            <i class="fa-solid fa-book-open size"></i>
+            <h3 class="class">Programs</h3>
+          </div>
+        </a>
+        <a href="/classrooms" class="facilitylink">
+          <div class="facility1">
+            <i class="fa-solid fa-school size"></i>
+            <h3 class="class">Classroom</h3>
+          </div>
+        </a>
+        <a href="/library" class="facilitylink">
+          <div class="facility1">
+            <i class="fa-solid fa-book-open size"></i>
+            <h3 class="class">Library</h3>
+          </div>
+        </a>
+        <a href="/boys_hostel" class="facilitylink">
+          <div class="facility1">
+            <i class="fa-solid fa-hotel size"></i>
+            <h3 class="class">Hostel</h3>
+          </div>
+        </a>
+        <a href="/stationary" class="facilitylink">
+          <div class="facility1">
+            <i class="fa-solid fa-book size"></i>
+            <h3 class="class">Stationary</h3>
+          </div>
+        </a>
+        <a href="/auditorium" class="facilitylink">
+          <div class="facility1">
+            <i class="fas fa-building-user size icon"></i>
+            <h3 class="class">Auditorium</h3>
+          </div>
+        </a>
+        <a href="/canteen" class="facilitylink">
+          <div class="facility1">
+            <i class="fas fa-utensils size icon"></i>
+            <h3 class="class">Canteen</h3>
+          </div>
+        </a>
+        <a href="/parking" class="facilitylink">
+          <div class="facility1">
+            <i class="fas fa-square-parking size icon"></i>
+            <h3 class="class">Parking</h3>
+          </div>
+        </a>
+        <a href="/clubs" class="facilitylink">
+          <div class="facility1">
+            <i class="fa-solid fa-hand-peace size"></i>
+            <h3 class="class">Clubs</h3>
+          </div>
+        </a>
+        <a href="/playground" class="facilitylink">
+          <div class="facility1">
+            <i class="fas fa-volleyball size icon"></i>
+            <h3 class="class">Playground</h3>
+          </div>
+        </a>
+        <a href="/bank" class="facilitylink">
+          <div class="facility1">
+            <i class="fa-solid fa-building size"></i>
+            <h3 class="class">Bank</h3>
+          </div>
+        </a>
+        <a href="/gym" class="facilitylink">
+          <div class="facility1">
+            <i class="fas fa-dumbbell size icon"></i>
+            <h3 class="class">GYM</h3>
+          </div>
+        </a>
+      </div>
+
+       <div id="facilities-section" class="facilityname">
+        <h2>FACILITIES OUTSIDE THE MVJCE</h2>
+      </div>
+
+     <div class="facilities">
+    <a href="https://maps.app.goo.gl/wCDuCJuQLeB8cpiv5?g_st=aw" class="facilitylink" target="_blank">
+    <div class="facility1">
+      <i class="fa-solid fa-train size"></i>
+      <h3 class="class">Metro Station</h3>
+    </div>
+  </a>
+
+  <a href="https://maps.app.goo.gl/YrKsd4XqyDhbgAkd6?g_st=aw" class="facilitylink">
+      <div class="facility1">
+          <i class="fa-solid fa-bus-simple size"></i>
+          <h3 class="class">Bus Stop</h3>
+      </div>
+  </a>
+
+  <a href="https://maps.app.goo.gl/mtJC31HtmNGWLdBv6?g_st=aw" class="facilitylink">
+      <div class="facility1">
+          <i class="fas fa-train size icon"></i>
+          <h3 class="class">Railway Station</h3>
+      </div>
+  </a>
+
+  <a href="https://maps.app.goo.gl/TJRGtfFrty5P6MWr9?g_st=aw" class="facilitylink">
+      <div class="facility1">
+          <i class="fas fa-hospital size icon"></i>
+          <h3 class="class">Hospital</h3>
+      </div>
+  </a>
+</div>
+
+      <footer id="footer"></footer>
+
+      <!-- Chatbot Icon -->
+      <div id="chatbot-icon" title="Open Chatbot">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 4h16v12H5.17L4 17.17V4zm18 12v2H2v-2h20z"></path>
+        </svg>
+      </div>
+
+      <!-- Chatbot Modal -->
+      <div id="chatbot-modal">
+        <div id="chatbot-header">
+          <div>Campus Chatbot</div>
+          <div id="chatbot-close">&#10005;</div>
+        </div>
+        <iframe src="/chatbot" id="chatbot-iframe" title="Chatbot"></iframe>
+      </div>
+    </div>
+
+    <script>
+      // Smooth scroll for nav links
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href").substring(1);
+          const targetSection = document.getElementById(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+      // Chatbot modal toggle
+      const chatbotIcon = document.getElementById("chatbot-icon");
+      const chatbotModal = document.getElementById("chatbot-modal");
+      const chatbotClose = document.getElementById("chatbot-close");
+      chatbotIcon.addEventListener("click", () => {
+        chatbotModal.style.display = "flex";
+      });
+      chatbotClose.addEventListener("click", () => {
+        chatbotModal.style.display = "none";
+      });
+      // Close modal if clicking outside
+      chatbotModal.addEventListener("click", (e) => {
+        if (e.target === chatbotModal) {
+          chatbotModal.style.display = "none";
+        }
+      });
+      // Optional: iframe load event - scroll to bottom to show typing input
+      document.getElementById("chatbot-iframe").addEventListener("load", () => {
+        console.log("Chatbot iframe loaded");
+        const iframe = document.getElementById("chatbot-iframe");
+        try {
+          // Scroll to bottom of iframe content to make typing box visible
+          iframe.contentWindow.scrollTo(0, iframe.contentDocument.body.scrollHeight);
+        } catch (error) {
+          console.warn("Could not scroll iframe: possible cross-origin issue", error);
+        }
+      });
+    </script>
+  </body>
+</html>

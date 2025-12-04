@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MVJCE City Union Bank</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1b2d49;
+        }
+
+        /* HEADER */
+        .header {
+            background: #153269;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.13);
+            position: sticky;
+            top: 0;
+            padding: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 22px 24px;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            height: 48px;
+            width: auto;
+        }
+        .header-title {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .header-sub {
+            font-size: 1.15rem;
+            margin-top: 4px;
+            opacity: 0.93;
+            font-weight: 500;
+        }
+
+        @media (max-width:700px) {
+            .header-inner {
+                flex-direction: column;
+                gap: 4px;
+                padding: 14px 10px;
+                align-items: flex-start;
+            }
+            .logo {
+                height: 38px;
+            }
+            .header-title { font-size: 1.3rem; }
+            .header-sub { font-size: 1rem; }
+        }
+
+        /* ZIG-ZAG SECTIONS */
+        .section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 5%;
+            gap: 45px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section:nth-child(even) {
+            flex-direction: row-reverse;
+            background: #ffffff;
+        }
+        .section:nth-child(odd) {
+            background: #e8eefc;
+        }
+        .section-img {
+            width: 44%;
+            min-width: 240px;
+            max-width: 400px;
+            border-radius: 16px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+        }
+        .info {
+            flex: 1;
+            min-width: 245px;
+        }
+        .info h2 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: #153269;
+            font-weight: 700;
+        }
+        .info p {
+            font-size: 17px;
+            line-height: 1.75;
+        }
+        .details {
+            font-size: 15px;
+            opacity: 0.88;
+            margin-top: 7px;
+            color: #274b8a;
+        }
+
+        @media (max-width:950px) {
+            .section{ flex-direction: column !important; padding:44px 4%; gap:20px;}
+            .section-img { width:100%; max-width:100%; }
+        }
+
+        /* ACTIVITIES / SERVICES */
+        .activities {
+            padding: 50px 10%;
+            background: #ffffff;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .activities h2 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #153269;
+            font-weight: 700;
+        }
+        .activities ul {
+            font-size: 18px;
+            line-height: 1.9;
+            max-width: 850px;
+            margin: 0 auto;
+            color: #274b8a;
+        }
+        ul li {
+            margin-bottom: 10px;
+            background: #e8eefc;
+            padding: 12px 18px;
+            border-radius: 7px;
+        }
+        ul li strong {
+            color: #153269;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #153269;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <img class="logo" src="/static/images/mvj.webp" alt="MVJ Logo" />
+            <div>
+                <div class="header-title">MVJ College of Engineering</div>
+                <div class="header-sub">City Union Bank – Campus Branch</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <div class="section">
+        <img src="/static/images/bank1.jpg" class="section-img" alt="City Union Bank MVJCE">
+        <div class="info">
+            <h2>On-Campus Banking Convenience</h2>
+            <p>
+                A full-service City Union Bank branch operates inside the MVJCE campus, providing convenient banking for students, faculty, and staff without needing to leave the college premises.
+            </p>
+            <div class="details">
+                Located in the main academic block | Room No. 003, Ground Floor
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+        <img src="/static/images/bank2.jpg" class="section-img" alt="Banking Services">
+        <div class="info">
+            <h2>Comprehensive Banking Services</h2>
+            <p>
+                The branch supports everyday needs such as account management, deposits, withdrawals, fund transfers, fee payments, and bill settlements, making campus life financially seamless.
+            </p>
+            <div class="details">
+                Savings & current accounts | Payments & transfers | Student-friendly services
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+        <img src="/static/images/bank3.jpg" class="section-img" alt="ATM and Digital Banking">
+        <div class="info">
+            <h2>ATM & Digital Access</h2>
+            <p>
+                An on-campus ATM ensures quick cash access, while digital banking options allow students to manage finances securely through online and mobile channels.
+            </p>
+            <div class="details">
+                24x7 ATM facility | Supports cash withdrawals, balance enquiry, and mini statements
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+        <img src="/static/images/bank4.jpg" class="section-img" alt="Bank Manager Office">
+        <div class="info">
+            <h2>Dedicated Support Team</h2>
+            <p>
+                The branch is managed by <strong>Mr. Subramanian N. M.</strong>, ensuring smooth operations and personalized assistance for students and staff with their banking queries and processes.
+            </p>
+            <div class="details">
+                Branch in-charge: Mr. Subramanian N. M. | Room No. 003, City Union Bank – MVJCE
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVITIES / SERVICES LIST -->
+    <div class="activities">
+        <h2>Banking Services & Facilities</h2>
+        <ul>
+            <li><strong>Account Services:</strong> Opening and managing savings and current accounts for students and staff.</li>
+            <li><strong>Deposits & Withdrawals:</strong> Cash deposits, withdrawals, and cheque transactions during branch working hours.</li>
+            <li><strong>Fee & Bill Payments:</strong> Support for college fee payments and various utility or service bill settlements.</li>
+            <li><strong>Fund Transfers:</strong> NEFT/RTGS/IMPS services for secure transfers to other bank accounts.</li>
+            <li><strong>ATM Facility:</strong> On-campus ATM for quick cash access and balance enquiries.</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 MVJ College of Engineering | City Union Bank Campus Branch
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+body {
+    background: #f9fbff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+.admin-title {
+    color: #153269;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 0.2px;
+    font-size: 25px;
+}
+.admin-wrapper {
+    display: flex;
+    border: 2px solid #153269;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(45, 62, 100, 0.10);
+    margin: 0 0 18px 0;
+    min-height: 74vh;
+    background: #f3f8fb;
+}
+.admin-sidebar {
+    width: 340px;
+    background: #fff;
+    border-right: 2px solid #153269;
+    padding: 20px 18px 24px 18px;
+    box-sizing: border-box;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    min-height: 72vh;
+}
+.admin-mode-btn {
+    background-color: #153269;
+    color: #fff;
+    border:none;
+    padding: 9px 15px;
+    border-radius: 5px;
+    cursor:pointer;
+    margin-right: 10px;
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 14px;
+    transition: 0.18s background;
+}
+.admin-mode-btn.secondary {
+    background-color: #e0e0e0;
+    color: #153269;
+}
+.admin-mode-btn.selected, 
+.admin-mode-btn:not(.secondary):hover {
+    background-color: #299ce6;
+}
+.admin-section-card {
+    border: 1px solid #153269;
+    border-radius: 10px;
+    padding: 14px 12px;
+    margin-top: 19px;
+    background: #f5f9ff;
+    box-shadow: 0 2px 8px rgba(45,62,100,0.07);
+}
+.admin-list-title {
+    color: #153269;
+    font-size: 17px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.admin-list {
+    list-style:none;
+    padding-left:0;
+    max-height: 140px;
+    overflow-y: auto;
+    border: 1px solid #e6eaf3;
+    border-radius: 5px;
+    background: #fff;
+    padding: 6px 8px;
+    color: #153269;
+    font-size: 13px;
+    margin:0;
+}
+.admin-label {
+    font-weight: bold; color: #153269; font-size: 14px;
+}
+.admin-input, .admin-select {
+    width: 100%; padding: 7px; border-radius: 5px;
+    border: 1px solid #b7c0d3; margin-bottom: 8px;
+    background: #f9fbff; font-size: 14px;
+}
+.admin-input[readonly] {
+    background-color: #eaeef9;
+}
+.admin-section-card button, .admin-sidebar button {
+    margin-top: 8px;
+    font-size: 14px;
+}
+.admin-section-card p, .admin-section-card label {
+    margin:0 0 8px 0;
+    font-size: 13px;
+}
+.delete-btn {
+    background: #dc3545 !important;
+    color: white !important;
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    margin-left: 5px !important;
+    border: none !important;
+}
+.delete-btn:hover {
+    background: #c82333 !important;
+}
+#admin_map {
+    flex-grow: 1;
+}
+</style>
+
+<h2 class="admin-title">Admin Panel - Manage Campus Data</h2>
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div style="padding-bottom:8px;">
+            <button id="addPlaceBtn" class="admin-mode-btn selected" onclick="setMode('addPlace')">Add Place Mode</button>
+            <button id="drawRouteBtn" class="admin-mode-btn secondary" onclick="setMode('drawRoute')">Draw Route Mode</button>
+        </div>
+        <div style="margin-bottom: 8px;">
+            <strong>Current Mode: <span id="modeLabel" style="color:#299ce6;">Add Place</span></strong>
+        </div>
+
+        <!-- Add Place Form -->
+        <div id="placeForm" class="admin-section-card">
+            <div class="admin-list-title" style="font-size:15px;margin-bottom:10px;">Add New Place</div>
+            <p>Click anywhere on the map to select location.</p>
+            <input id="placeName" type="text" placeholder="Place Name" class="admin-input" />
+            <div style="display:flex; gap:4%;">
+                <input id="placeLat" type="text" placeholder="Latitude" readonly class="admin-input" style="width:48%;" />
+                <input id="placeLng" type="text" placeholder="Longitude" readonly class="admin-input" style="width:48%;" />
+            </div>
+            <button onclick="savePlace()" class="admin-mode-btn" style="width:100%;margin-top:6px;">Save Place</button>
+        </div>
+
+        <!-- Draw Route Form -->
+        <div id="routeForm" class="admin-section-card" style="display:none;">
+            <div class="admin-list-title" style="font-size:15px; margin-bottom:10px;">Draw a Route</div>
+            <p>Draw a polyline between places using the map toolbar.</p>
+            <label for="routeStart" class="admin-label">Start Place:</label>
+            <select id="routeStart" class="admin-select">
+                <option value="">Select Start Place</option>
+                {% for place in places %}
+                <option value="{{ place._id }}">{{ place.name }}</option>
+                {% endfor %}
+            </select>
+            <label for="routeEnd" class="admin-label">End Place:</label>
+            <select id="routeEnd" class="admin-select">
+                <option value="">Select End Place</option>
+                {% for place in places %}
+                <option value="{{ place._id }}">{{ place.name }}</option>
+                {% endfor %}
+            </select>
+            <button onclick="saveRoute()" class="admin-mode-btn" style="width:100%;margin-top:6px;">Save Drawn Route</button>
+            <p style="margin-top:9px;">Draw a route, then select start/end places and click Save.</p>
+        </div>
+
+        <!-- Places List -->
+        <div class="admin-section-card" style="margin-top: 17px;">
+            <div class="admin-list-title">Existing Places</div>
+            <ul id="placesList" class="admin-list">
+                {% for place in places %}
+                <li>ID: <b>{{ place._id }}</b>, {{ place.name }} ({{ place.lat }}, {{ place.lng }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Routes List -->
+        <div class="admin-section-card" style="margin-top: 17px;">
+            <div class="admin-list-title">Existing Routes</div>
+            <ul id="routesList" class="admin-list" style="max-height:90px;">
+                {% for route in routes %}
+                <li>From <b>{{ route.start }}</b> to <b>{{ route.end }}</b>, Points: {{ route.path|length }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Class Allotment Section -->
+        <div class="admin-section-card" style="margin-top: 17px;">
+            <div class="admin-list-title">Class Section Allotment</div>
+            <form id="classAllotForm" style="margin-bottom: 12px;" onsubmit="return saveClassAllotment();">
+                <input id="departmentInput" type="text" placeholder="Department (e.g., CSE)" class="admin-input" required />
+                <input id="classNumber" type="text" placeholder="Class Number (e.g., 7)" class="admin-input" required />
+                <input id="sectionName" type="text" placeholder="Section (e.g., D)" class="admin-input" required />
+                <input id="locationInput" type="text" placeholder="Location (e.g., Engineering Block)" class="admin-input" />
+                <input id="floorInput" type="text" placeholder="Floor (e.g., 2)" class="admin-input" />
+                <input id="roomInput" type="text" placeholder="Room (e.g., 201)" class="admin-input" />
+                <div style="display:flex; gap:4%;">
+                    <input id="classLat" type="text" placeholder="Latitude (optional)" class="admin-input" style="width:48%;" />
+                    <input id="classLng" type="text" placeholder="Longitude (optional)" class="admin-input" style="width:48%;" />
+                </div>
+                <button class="admin-mode-btn" type="submit" style="width:100%;margin-top:7px;" id="allotBtn">Add/Update Allotment</button>
+                <button type="button" onclick="clearAllotForm()" class="admin-mode-btn secondary" style="width:100%;margin-top:5px;">Clear</button>
+            </form>
+            <div class="admin-list-title" style="font-size:15px;margin:10px 0 5px 0;">Current Allotments</div>
+            <ul id="classAllotList" class="admin-list">
+                <!-- Dynamically filled -->
+            </ul>
+        </div>
+
+        <!-- College Info Section -->
+        <div class="admin-section-card" style="margin-top: 17px;">
+            <div class="admin-list-title">College Information</div>
+            <form id="collegeInfoForm" style="margin-bottom: 12px;" onsubmit="return saveCollegeInfo();">
+                <input id="infoKey" type="text" placeholder="Key (e.g., principal_name, hod_CSE)" class="admin-input" required />
+                <input id="infoValue" type="text" placeholder="Value (e.g., Dr. John Doe)" class="admin-input" required />
+                <button class="admin-mode-btn" type="submit" style="width:100%;margin-top:7px;" id="infoBtn">Add/Update Info</button>
+                <button type="button" onclick="clearInfoForm()" class="admin-mode-btn secondary" style="width:100%;margin-top:5px;">Clear</button>
+            </form>
+            <div class="admin-list-title" style="font-size:15px;margin:10px 0 5px 0;">Current Info</div>
+            <ul id="collegeInfoList" class="admin-list">
+                <!-- Dynamically filled -->
+            </ul>
+        </div>
+    </aside>
+    <!-- Map -->
+    <div id="admin_map"></div>
+</div>
+
+<!-- Leaflet and Leaflet Draw CSS & JS -->
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+<script>
+let map = L.map('admin_map').setView([12.985026, 77.762330], 17);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors',
+    maxZoom: 19,
+}).addTo(map);
+
+let placeMarkers = new L.FeatureGroup().addTo(map);
+let routeLines = new L.FeatureGroup().addTo(map);
+
+let currentMode = 'addPlace';
+let drawnRoute = null;
+
+const modeLabel = document.getElementById('modeLabel');
+const placeForm = document.getElementById('placeForm');
+const routeForm = document.getElementById('routeForm');
+const addPlaceBtn = document.getElementById('addPlaceBtn');
+const drawRouteBtn = document.getElementById('drawRouteBtn');
+
+let places = {{ places|tojson }};
+let routes = {{ routes|tojson }};
+
+places.forEach(p => {
+    L.marker([p.lat, p.lng]).addTo(placeMarkers).bindPopup(`<b>${p.name}</b><br>ID: ${p._id}`);
+});
+routes.forEach(r => {
+    const latlngs = r.path.map(coord => [coord[0], coord[1]]);
+    L.polyline(latlngs, { color: '#299ce6', weight: 3, opacity: 0.7 }).addTo(routeLines);
+});
+
+let drawControl = new L.Control.Draw({
+    draw: { 
+        polyline: { shapeOptions: { color: 'red', weight: 4 } }, 
+        polygon: false, rectangle: false, circle: false, marker: false, circlemarker: false 
+    },
+    edit: { featureGroup: routeLines, remove: true }
+});
+
+function setMode(mode) {
+    currentMode = mode;
+    modeLabel.textContent = (mode === 'addPlace') ? 'Add Place' : 'Draw Route';
+    if (mode === 'addPlace') {
+        placeForm.style.display = 'block';
+        routeForm.style.display = 'none';
+        map.off('click', onMapClickPlace);
+        map.removeControl(drawControl);
+        map.on('click', onMapClickPlace);
+        addPlaceBtn.classList.add('selected');
+        drawRouteBtn.classList.remove('selected');
+    } else {
+        placeForm.style.display = 'none';
+        routeForm.style.display = 'block';
+        map.off('click', onMapClickPlace);
+        map.addControl(drawControl);
+        addPlaceBtn.classList.remove('selected');
+        drawRouteBtn.classList.add('selected');
+    }
+}
+
+function onMapClickPlace(e) {
+    document.getElementById('placeLat').value = e.latlng.lat.toFixed(6);
+    document.getElementById('placeLng').value = e.latlng.lng.toFixed(6);
+    alert(`Selected Location:\nLatitude: ${e.latlng.lat.toFixed(6)}\nLongitude: ${e.latlng.lng.toFixed(6)}.\nNow enter place name and click Save Place.`);
+}
+
+map.on('click', function(e) {
+    if (currentMode === 'addPlace') onMapClickPlace(e);
+});
+map.on(L.Draw.Event.CREATED, function (e) {
+    if (currentMode !== 'drawRoute') return;
+    if (drawnRoute) {
+        routeLines.removeLayer(drawnRoute);
+    }
+    drawnRoute = e.layer;
+    routeLines.addLayer(drawnRoute);
+    alert('Route drawn! Select start and end places then click Save Drawn Route.');
+});
+
+function savePlace() {
+    const name = document.getElementById('placeName').value.trim();
+    const lat = parseFloat(document.getElementById('placeLat').value);
+    const lng = parseFloat(document.getElementById('placeLng').value);
+    if (!name) { alert('Please enter place name.'); return; }
+    if (isNaN(lat) || isNaN(lng)) { alert('Select place location by clicking on the map.'); return; }
+    fetch('/api/places', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name, lat, lng})
+    })
+    .then(r => r.json())
+    .then(data => alert('Place saved. Refresh page to see changes.'))
+    .catch(() => alert('Failed to save place.'));
+}
+
+function saveRoute() {
+    if (!drawnRoute) { alert('No route drawn.'); return;}
+    const start = document.getElementById('routeStart').value;
+    const end = document.getElementById('routeEnd').value;
+    if (!start || !end) { alert('Please select both start and end places.'); return;}
+    const latlngs = drawnRoute.getLatLngs();
+    const path = latlngs.map(pt => [pt.lat, pt.lng]);
+    fetch('/api/routes', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({start, end, path})
+    })
+    .then(r => r.json())
+    .then(data => {
+        alert('Route saved successfully. Refresh page to see changes.');
+        routeLines.removeLayer(drawnRoute);
+        drawnRoute = null;
+    })
+    .catch(() => alert('Failed to save route.'));
+}
+
+// Class Allotment Logic
+let classEditId = null;
+let classAllotURL = '/api/class_allotments';
+
+function loadClassAllotments() {
+    fetch(classAllotURL)
+    .then(r => r.json())
+    .then(updateClassAllotmentList)
+    .catch(()=>{ document.getElementById('classAllotList').innerHTML = '<li style="color:#c00">Failed to load.</li>'; });
+}
+
+function updateClassAllotmentList(arr) {
+    const ul = document.getElementById('classAllotList');
+    ul.innerHTML = '';
+    if(!arr.length) {
+        ul.innerHTML = '<li style="color:#888">No allotments added.</li>';
+    } else {
+        arr.forEach(a => {
+            const li = document.createElement('li');
+            const coords = a.lat && a.lng ? ` (${a.lat}, ${a.lng})` : '';
+            li.innerHTML = `<b>Class ${a.class_number} ${a.department} ${a.section}</b> at <span style="color:#666;">${a.location || ''}, Floor ${a.floor || ''}, Room ${a.room || ''}${coords}</span>
+                <button onclick="editClassAllot('${a._id}','${a.department}','${a.class_number}','${a.section}','${a.location || ''}','${a.floor || ''}','${a.room || ''}', '${a.lat || ''}', '${a.lng || ''}')" style="float:right;margin-left:8px;padding:3px 9px;font-size:12px;cursor:pointer;">Edit</button>
+                <button class="delete-btn" onclick="deleteClassAllot('${a._id}')" style="float:right;" title="Delete">Delete</button>`;
+            ul.appendChild(li);
+        });
+    }
+}
+
+function saveClassAllotment() {
+    const department = document.getElementById('departmentInput').value.trim();
+    const classNumber = document.getElementById('classNumber').value.trim();
+    const section = document.getElementById('sectionName').value.trim();
+    const location = document.getElementById('locationInput').value.trim();
+    const floor = document.getElementById('floorInput').value.trim();
+    const room = document.getElementById('roomInput').value.trim();
+    const latStr = document.getElementById('classLat').value.trim();
+    const lngStr = document.getElementById('classLng').value.trim();
+    const lat = latStr ? parseFloat(latStr) : undefined;
+    const lng = lngStr ? parseFloat(lngStr) : undefined;
+    
+    if(!department || !classNumber || !section) {
+        alert('Please fill department, class number, and section.');
+        return false;
+    }
+    
+    const payload = {
+        department, 
+        class_number: classNumber, 
+        section, 
+        location: location || undefined, 
+        floor: floor || undefined, 
+        room: room || undefined
+    };
+    
+    if (lat !== undefined && lng !== undefined && !isNaN(lat) && !isNaN(lng)) {
+        payload.lat = lat;
+        payload.lng = lng;
+    }
+    
+    fetch(classAllotURL, {
+        method:'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+    })
+    .then(r => r.json())
+    .then(() => {
+        clearAllotForm();
+        loadClassAllotments();
+    })
+    .catch(()=>alert('Failed to save class allotment.'));
+    return false;
+}
+
+function editClassAllot(id, department, classNum, section, location, floor, room, lat, lng){
+    document.getElementById('departmentInput').value = department;
+    document.getElementById('classNumber').value = classNum;
+    document.getElementById('sectionName').value = section;
+    document.getElementById('locationInput').value = location;
+    document.getElementById('floorInput').value = floor;
+    document.getElementById('roomInput').value = room;
+    document.getElementById('classLat').value = lat;
+    document.getElementById('classLng').value = lng;
+    document.getElementById('allotBtn').textContent = 'Update Allotment';
+    classEditId = id;
+}
+
+function deleteClassAllot(id) {
+    if (!confirm('Are you sure you want to delete this class allotment?')) return;
+    fetch(`${classAllotURL}/${id}`, { method: 'DELETE' })
+    .then(() => {
+        loadClassAllotments();
+        alert('Class allotment deleted successfully.');
+    })
+    .catch(() => alert('Failed to delete class allotment.'));
+}
+
+function clearAllotForm(){
+    document.getElementById('departmentInput').value = '';
+    document.getElementById('classNumber').value = '';
+    document.getElementById('sectionName').value = '';
+    document.getElementById('locationInput').value = '';
+    document.getElementById('floorInput').value = '';
+    document.getElementById('roomInput').value = '';
+    document.getElementById('classLat').value = '';
+    document.getElementById('classLng').value = '';
+    document.getElementById('allotBtn').textContent = 'Add/Update Allotment';
+    classEditId = null;
+}
+
+// College Info Logic
+let infoEditKey = null;
+let collegeInfoURL = '/api/college_info';
+
+function loadCollegeInfo() {
+    fetch(collegeInfoURL)
+    .then(r => r.json())
+    .then(updateCollegeInfoList)
+    .catch(()=>{ document.getElementById('collegeInfoList').innerHTML = '<li style="color:#c00">Failed to load.</li>'; });
+}
+
+function updateCollegeInfoList(arr) {
+    const ul = document.getElementById('collegeInfoList');
+    ul.innerHTML = '';
+    if(!arr.length) {
+        ul.innerHTML = '<li style="color:#888">No info added.</li>';
+    } else {
+        arr.forEach(item => {
+            const li = document.createElement('li');
+            li.innerHTML = `<b>${item.key}</b>: <span style="color:#666;">${item.value}</span>
+                <button onclick="editCollegeInfo('${item._id}','${item.key}','${item.value}')" style="float:right;margin-left:8px;padding:3px 9px;font-size:12px;cursor:pointer;">Edit</button>
+                <button class="delete-btn" onclick="deleteCollegeInfo('${item._id}')" style="float:right;" title="Delete">Delete</button>`;
+            ul.appendChild(li);
+        });
+    }
+}
+
+function saveCollegeInfo() {
+    const key = document.getElementById('infoKey').value.trim();
+    const value = document.getElementById('infoValue').value.trim();
+    if(!key || !value) {
+        alert('Please fill key and value.');
+        return false;
+    }
+    fetch(collegeInfoURL, {
+        method:'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({key, value})
+    })
+    .then(r => r.json())
+    .then(() => {
+        clearInfoForm();
+        loadCollegeInfo();
+    })
+    .catch(()=>alert('Failed to save college info.'));
+    return false;
+}
+
+function editCollegeInfo(id, key, value){
+    document.getElementById('infoKey').value = key;
+    document.getElementById('infoValue').value = value;
+    document.getElementById('infoBtn').textContent = 'Update Info';
+    infoEditKey = id;
+}
+
+function deleteCollegeInfo(id) {
+    if (!confirm('Are you sure you want to delete this college info entry?')) return;
+    fetch(`${collegeInfoURL}/${id}`, { method: 'DELETE' })
+    .then(() => {
+        loadCollegeInfo();
+        alert('College info deleted successfully.');
+    })
+    .catch(() => alert('Failed to delete college info.'));
+}
+
+function clearInfoForm(){
+    document.getElementById('infoKey').value = '';
+    document.getElementById('infoValue').value = '';
+    document.getElementById('infoBtn').textContent = 'Add/Update Info';
+    infoEditKey = null;
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+    loadClassAllotments();
+    loadCollegeInfo();
+    setMode('addPlace');
+});
+</script>
+{% endblock %}

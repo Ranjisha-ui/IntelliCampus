@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVJCE Stationery Store</title>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background: #f7f9fc;
+        color: #222;
+        line-height: 1.65;
+    }
+
+    header{
+        background: #002b5c;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 6%;
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        min-height: 64px;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .logo {
+        height: 38px;
+        width: auto;
+        display: block;
+        margin-right: 6px;
+    }
+
+    .header-title {
+        font-size: 1.55rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    section{
+        padding: 40px 6%;
+    }
+
+    h2{
+        color: #002b5c;
+        margin-bottom: 12px;
+        font-size: 1.7rem;
+        text-transform: uppercase;
+    }
+
+    h3{
+        color: #004178;
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+    }
+
+    p{
+        margin-bottom: 15px;
+    }
+
+    .section-title{
+        position: relative;
+        padding-bottom: 8px;
+        margin-bottom: 22px;
+        display: inline-block;
+    }
+
+    .section-title::after{
+        content: '';
+        width: 60px;
+        height: 3px;
+        background: #ff8c42;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        border-radius: 3px;
+    }
+
+    .store-images{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .store-item{
+        background: #fff;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .store-item img{
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    ul{
+        margin-left: 20px;
+        margin-bottom: 20px;
+    }
+
+    footer{
+        background: #002b5c;
+        color: white;
+        text-align: center;
+        padding: 14px;
+        margin-top: 35px;
+    }
+
+    @media (max-width:700px) {
+        header {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 15px 6%;
+        }
+        .header-left {
+            margin-bottom: 8px;
+        }
+        .header-title {
+            font-size: 1.15rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <img class="logo" src="/static/images/mvj.webp" alt="MVJ Logo" />
+        <span class="header-title">MVJCE Stationery Store – Room 007</span>
+    </div>
+</header>
+
+<section>
+    <h2 class="section-title">About the Stationery Store</h2>
+    <p>The MVJCE Stationery Store (Room 007) is a dedicated academic support facility located inside the college campus. It provides students with all necessary stationery items required for classes, labs, assignments, internals, externals, and project work.</p>
+    <p>The store is centrally located and easily accessible, allowing students to quickly purchase required materials during breaks and between classes. It is neatly organized to help students find items without hassle.</p>
+    <div class="store-images">
+        <div class="store-item">
+            <img src="/static/images/stationary1.jpg" alt="Entrance view of the stationery store">
+            <p>Entrance view of the stationery store</p>
+        </div>
+        <div class="store-item">
+            <img src="/static/images/stationary2.jpg" alt="Inside view showing stacks of academic materials">
+            <p>Inside view showing stacks of academic materials</p>
+        </div>
+        <div class="store-item">
+            <img src="/static/images/stationary3.jpg" alt="Stationery shelves arranged for easy student access">
+            <p>Stationery shelves arranged for easy student access</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Stationery Items Available</h2>
+    <h3>Academic Essentials</h3>
+    <ul>
+        <li>Notebooks (all sizes)</li>
+        <li>Record books (Engineering, Lab Records)</li>
+        <li>Assignment sheets</li>
+        <li>Graph sheets & graph notebooks</li>
+        <li>Department-specific lab sheets</li>
+        <li>Pens, pencils, erasers, sharpeners</li>
+        <li>Highlighters & markers</li>
+        <li>Geometry boxes & scales</li>
+        <li>Project supplies (files, folders, covers, A4 sheets)</li>
+        <li>Drawing sheets & engineering drawing materials</li>
+        <li>Calculators (non-programmable)</li>
+    </ul>
+    <h3>Additional Academic Support Items</h3>
+    <ul>
+        <li>ID card holders & lanyards</li>
+        <li>Exam writing materials</li>
+        <li>Binding materials</li>
+        <li>Plastic sheets & documentation covers</li>
+    </ul>
+</section>
+
+<section>
+    <h2 class="section-title">Why Students Prefer the Store</h2>
+    <ul>
+        <li>Located within the campus for quick access</li>
+        <li>Affordable student-friendly pricing</li>
+        <li>All engineering-related stationery in one place</li>
+        <li>Open during all college hours</li>
+        <li>Organized shelves for fast item selection</li>
+        <li>Reliable availability during exam seasons</li>
+    </ul>
+</section>
+
+<section>
+    <h2 class="section-title">Operating Hours</h2>
+    <ul>
+        <li><strong>Monday – Friday:</strong> 9:00 AM to 4:30 PM</li>
+        <li><strong>Saturday:</strong> 9:00 AM to 1:00 PM</li>
+    </ul>
+    <p>(Timings may be extended during exam weeks.)</p>
+</section>
+
+<footer>&copy; 2025 MVJ College of Engineering – Stationery Store</footer>
+</body>
+</html>

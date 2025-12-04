@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVJCE Parking Facilities</title>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+    body{
+        background: #f7f9fc;
+        color: #222;
+        line-height: 1.6;
+    }
+    header{
+        background: #002b5c;
+        padding: 18px 6%;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+    section{
+        padding: 40px 6%;
+    }
+    h2{
+        color: #002b5c;
+        margin-bottom: 10px;
+        font-size: 1.8rem;
+    }
+    p{
+        margin-bottom: 15px;
+        font-size: 1.05rem;
+    }
+    .section-title{
+        position: relative;
+        padding-bottom: 8px;
+        margin-bottom: 22px;
+        display: inline-block;
+    }
+    .section-title::after{
+        content: '';
+        width: 60px;
+        height: 3px;
+        background: #ff8c42;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        border-radius: 3px;
+    }
+    .gallery-grid{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+    .gallery-item{
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: box-shadow 0.18s;
+    }
+    .gallery-item:hover {
+        box-shadow: 0 6px 25px rgba(0,90,220,0.07);
+    }
+    .gallery-item img{
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        cursor: pointer;
+    }
+    .gallery-item p{
+        padding: 12px 15px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: #333;
+    }
+    /* Lightbox Modal Styles */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: auto;
+        background: rgba(13,30,54,0.89);
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        max-width: 92vw;
+        max-height: 84vh;
+        margin: 26px auto 20px auto;
+    }
+    .modal-img {
+        max-width: 88vw;
+        max-height: 65vh;
+        border-radius: 12px;
+        box-shadow: 0 7px 30px rgba(0,0,0,0.22);
+        background: #fff;
+        margin-bottom: 10px;
+    }
+    .modal-caption {
+        font-size: 1.03rem;
+        color: #e9e9ee;
+        padding: 8px 22px 6px 22px;
+        text-align: center;
+        background: none;
+    }
+    .close-btn {
+        color: #fff;
+        position: absolute;
+        top: 32px;
+        right: 42px;
+        font-size: 2.4rem;
+        font-family: inherit;
+        cursor: pointer;
+        background: none;
+        border: none;
+        outline: none;
+        user-select: none;
+        z-index: 105;
+    }
+    @media (max-width: 900px) {
+        .close-btn { right: 18px; font-size: 2rem;}
+        .modal-content { margin: 12px auto;}
+    }
+    footer{
+        background: #002b5c;
+        color: white;
+        text-align: center;
+        padding: 12px;
+        margin-top: 30px;
+        font-size: 0.9rem;
+    }
+</style>
+</head>
+<body>
+
+<header>MVJCE Parking Facilities</header>
+
+<section>
+    <h2 class="section-title">Two-Wheeler Parking</h2>
+    <p>
+        MVJCE provides a <strong>spacious and well-organized bike parking zone</strong> for students and staff.
+        The area is fully shaded with tall trees, ensuring a cool environment for vehicles even during the daytime.
+    </p>
+    <p>
+        The bike parking lanes are located close to academic blocks which makes it convenient for students to
+        park and reach their classes quickly. The path is wide enough for smooth movement of vehicles without congestion.
+    </p>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="/static/images/bikeparking1.jpg" alt="Bike parking lane">
+            <p>Shaded bike parking lane along the campus pathway.</p>
+        </div>
+        <div class="gallery-item">
+            <img src="/static/images/bikeparking2.jpg" alt="Bike parking trees">
+            <p>Neatly aligned bike parking under natural tree cover.</p>
+        </div>
+        <div class="gallery-item">
+            <img src="/static/images/bikeparking3.jpg" alt="Long bike parking stretch">
+            <p>Long stretch of two-wheeler parking with ample space.</p>
+        </div>
+        <div class="gallery-item">
+            <img src="/static/images/bikeparking4.jpg" alt="Bike parking near block">
+            <p>Parking adjacent to academic blocks for easy access.</p>
+        </div>
+        <div class="gallery-item">
+            <img src="/static/images/bikeparking5.jpg" alt="Tree-covered bike area">
+            <p>Cool and well-ventilated parking area with full shade.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Four-Wheeler Parking</h2>
+    <p>
+        MVJCE offers a <strong>large open car parking ground</strong> suitable for students, staff, and visitors.
+        The area is located within the campus and has enough space for smooth entry and exit of vehicles.
+    </p>
+    <p>
+        The car parking space is strategically placed near the main blocks and surrounded by greenery,
+        creating a clean and pleasant environment.
+    </p>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="/static/images/carparking1.jpg" alt="Car parking ground">
+            <p>Wide open car parking area with easy navigation.</p>
+        </div>
+        <div class="gallery-item">
+            <img src="/static/images/carparking2.jpg" alt="Car parking with trees">
+            <p>Car parking surrounded by greenery for a fresh environment.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX MODAL -->
+<div id="imgModal" class="modal">
+    <button class="close-btn" id="closeModal">&times;</button>
+    <div class="modal-content">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+</div>
+<script>
+    // Image Lightbox JS
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModal = document.getElementById('closeModal');
+    galleryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const img = item.querySelector('img');
+            modalImg.src = img.src;
+            modalImg.alt = img.alt;
+            modalCaption.textContent = item.querySelector('p').textContent;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    closeModal.addEventListener('click', function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    });
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape") {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    });
+</script>
+
+<footer>
+    &copy; 2025 MVJCE – Parking Facilities Overview
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MVJCE Campus Facilities Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #3b82f6;
+            --light-bg: #f9fafb;
+            --text-dark: #1f2937;
+            --muted: #6b7280;
+            --card-bg: #ffffff;
+            --radius-lg: 16px;
+            --radius-sm: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+        }
+        body {
+            margin: 0;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .header {
+            top: 0;
+            background: rgba(15,35,83,0.71);
+            box-shadow: 0 1px 8px rgba(0,0,0,0.07);
+            z-index: 2;
+            padding-bottom: 5px;
+        }
+        .header-bar {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 90px;
+        }
+        .header-logo {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            height: 90px;
+            margin-right: 24px;
+        }
+        .logo {
+            height: 70px;
+            width: auto;
+            margin-top: 8px;
+        }
+        .header-center {
+            flex: 1 1 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 54px;
+        }
+        #welmsg {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e8f0fe;
+            margin: 0;
+            text-shadow: 0px 1px 8px rgba(30,60,120,0.09);
+            text-align: center;
+        }
+        @media (max-width: 900px) {
+            .header-bar { padding: 0 10px; }
+            #welmsg { font-size: 1.3rem; }
+            .logo { height: 44px; }
+        }
+        h1, h2, h3 {
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-top: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        .section-padding {
+            padding: 70px 0;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .card h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .gallery figure {
+            margin: 0;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            background-color: var(--card-bg);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+            animation: fadeInUp 0.7s ease-out backwards;
+            cursor: pointer;
+        }
+        .gallery figure:hover {
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            cursor: pointer;
+        }
+        .gallery img:hover {
+            transform: scale(1.08);
+        }
+        .caption {
+            font-size: 15px;
+            color: var(--muted);
+            padding: 15px;
+            border-top: 1px solid #f3f4f6;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .feature-list li {
+            padding: 20px;
+            background: #eef6ff;
+            border-radius: var(--radius-sm);
+            font-size: 15.5px;
+            color: var(--text-dark);
+            border-left: 5px solid var(--accent);
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .feature-list li:hover {
+            background: #e1ecfb;
+            transform: translateY(-3px);
+        }
+        .feature-list strong {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        /* FOOTER */
+        footer {
+            background: #153269;
+            color: white;
+            text-align: center;
+            padding: 18px 12px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        footer p {
+            margin: 4px 0;
+        }
+        footer a {
+            color: #ffdd57;
+            text-decoration: underline;
+        }
+        /* Lightbox styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: auto;
+            background: rgba(13,30,54,0.85);
+        }
+        .modal-content {
+            margin: 70px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 80vw;
+            max-height: 80vh;
+        }
+        .modal-img {
+            max-width: 80vw;
+            max-height: 70vh;
+            border-radius: 10px;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.24);
+            background: #fff;
+        }
+        .modal-caption {
+            font-size: 1rem;
+            color: #eaeaea;
+            padding: 16px 14px 6px 14px;
+            text-align: center;
+            background: none;
+        }
+        .close-btn {
+            color: #f9fafb;
+            position: absolute;
+            top: 40px;
+            right: 52px;
+            font-size: 2.6rem;
+            font-family: inherit;
+            cursor: pointer;
+            user-select: none;
+            background: none;
+            border: none;
+            outline: none;
+        }
+        @media (max-width: 900px) {
+            .header-bar { padding: 0 10px; }
+            #welmsg { font-size: 1.3rem; }
+            .logo { height: 44px; }
+            .modal-img { max-width: 96vw; max-height: 60vh; }
+            .close-btn { right: 26px; font-size: 2rem;}
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="header-bar">
+        <div class="header-logo">
+            <img class="logo" src="/static/images/mvj.webp" alt="MVJ Logo" />
+        </div>
+        <div class="header-center">
+            <h2 id="welmsg">Classrooms in MVJ College Of Engineering</h2>
+        </div>
+    </div>
+</header>
+<div class="section-padding">
+    <div class="container">
+        <div class="card" id="gallery-section">
+            <h2>📸 Photo Gallery</h2>
+            <div class="gallery">
+                <figure>
+                    <img src="/static/images/classroom1.jpg" alt="MVJ Classroom">
+                    <div class="caption">
+                        <strong>Modern Tiered Lecture Hall:</strong> Comfortable seating, excellent lighting, projector, and fans for optimal learning.
+                    </div>
+                </figure>
+                <figure>
+                    <img src="/static/images/lab1.jpg" alt="MVJ Computer Lab">
+                    <div class="caption">
+                        <strong>Advanced Computer Lab:</strong> Multiple high-performance workstations, ideal for coding and practical sessions.
+                    </div>
+                </figure>
+                <figure>
+                    <img src="/static/images/classroom2.jpg" alt="MVJ Classroom 2">
+                    <div class="caption">
+                        <strong>Smart Classroom Setup:</strong> Equipped with presentation technology, perfect for seminars and interactive lectures.
+                    </div>
+                </figure>
+                <figure>
+                    <img src="/static/images/classroom3.jpg" alt="MVJ Classroom 3">
+                    <div class="caption">
+                        <strong>Well-Ventilated Classroom:</strong> Designed for comfort with natural light, improved ventilation, and standard utilities.
+                    </div>
+                </figure>
+            </div>
+        </div>
+        <div class="card" style="margin-top: 40px; animation: fadeInUp 1s ease-out backwards; animation-delay: 0.5s;">
+            <h2>💡 Quick Notes & Suggestions</h2>
+            <ul class="feature-list">
+                <li style="animation: fadeInUp 0.7s ease-out backwards; animation-delay: 0.6s;">
+                    <strong>Classrooms:</strong> Feature fixed, ergonomic benches, excellent cross-ventilation, and standard mounted projectors.
+                </li>
+                <li style="animation: fadeInUp 0.7s ease-out backwards; animation-delay: 0.7s;">
+                    <strong>Computer Labs:</strong> Systematically arranged workstations, dedicated instructor station, and robust network access (Wi-Fi/LAN).
+                </li>
+                <li style="animation: fadeInUp 0.7s ease-out backwards; animation-delay: 0.8s;">
+                    <strong>Comfort & Tech:</strong> Focus on natural light/fans for comfort; continuous efforts to enhance digital connectivity.
+                </li>
+                <li style="animation: fadeInUp 0.7s ease-out backwards; animation-delay: 0.9s;">
+                    <strong>Next Steps:</strong> We are verifying system specs (GPU/CPU), lab schedules, and software availability for specialized fields like ML/AI.
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<footer>
+        <p>© 2025 MVJ College of Engineering | MVJCE Programs Overview</p>
+        <p>To get more information, click the link below:</p>
+        <p><a href="https://mvjce.edu.in/" target="_blank" rel="noopener noreferrer">MVJCE Detailed Information</a></p>
+    </footer>
+<!-- Image Lightbox Modal -->
+<div id="imgModal" class="modal">
+    <button class="close-btn" id="closeModal">&times;</button>
+    <div class="modal-content">
+        <img id="modalImg" class="modal-img" src="" alt="">
+        <div id="modalCaption" class="modal-caption"></div>
+    </div>
+</div>
+<script>
+    // Image Lightbox JS
+    const figures = document.querySelectorAll('.gallery figure');
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModal = document.getElementById('closeModal');
+    figures.forEach(figure => {
+        figure.addEventListener('click', function() {
+            const img = figure.querySelector('img');
+            modalImg.src = img.src;
+            modalImg.alt = img.alt;
+            modalCaption.innerHTML = figure.querySelector('.caption').innerHTML;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+    });
+    closeModal.addEventListener('click', function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    });
+    // Close modal on outside click
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    });
+    // ESC key closes modal
+    document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape") {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    });
+</script>
+</body>
+</html>
